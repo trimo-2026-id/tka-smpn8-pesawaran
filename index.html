@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan TKA Bahasa Indonesia SMP/MTs 2027 (CBA/CBT) - UPTD SMPN 8 Pesawaran</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-break-avoid { break-inside: avoid; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- Modal Konfirmasi -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 mb-2">Konfirmasi</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-700 hover:bg-brand-800 transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal PIN Mode Guru -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Verifikasi PIN Admin / Guru</h3>
+          <p class="text-xs text-slate-500">Masukkan PIN untuk membuka pengaturan rekap &amp; bank soal.</p>
+        </div>
+      </div>
+      <form id="pin-verify-form" class="space-y-4">
+        <div>
+          <input id="pin-input-field" type="password" inputmode="numeric" maxlength="12" required placeholder="Masukkan PIN Guru" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-center font-mono text-lg tracking-widest text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          <p id="pin-error-msg" class="hidden text-xs font-semibold text-rose-600 mt-1.5 text-center">PIN salah. Silakan coba lagi.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2.5">
+          <button id="pin-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 transition">Masuk Mode Guru</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Header Utama -->
+  <header class="bg-brand-900 text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold uppercase tracking-wider bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-md border border-amber-300/30">CBA / CBT TKA 2027</span>
+            <span class="text-xs text-blue-200 truncate">UPTD SMPN 8 Pesawaran</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Latihan TKA Bahasa Indonesia SMP/MTs</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div id="header-timer-badge" class="hidden items-center gap-2 bg-slate-950/50 border border-white/15 px-3.5 py-2 rounded-xl">
+          <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-xs text-blue-200 hidden sm:inline">Sisa Waktu:</span>
+          <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-amber-300">60:00</span>
+        </div>
+
+        <button id="btn-open-teacher" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 active:scale-[0.99] transition shadow-xs">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Mode Guru &amp; Pengaturan Rekap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- TAMPILAN 1: LOBBY / FORMULIR PESERTA -->
+    <section id="view-lobby" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-7">
+          <div class="border-b border-slate-100 pb-4 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Langkah 1 • Registrasi Peserta</span>
+              <span id="lobby-gsheet-indicator" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span>Rekap Google Sheets: Belum diatur</span>
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Data Peserta Latihan TKA</h2>
+            <p class="text-sm text-slate-500 mt-1">Lengkapi identitas untuk memulai simulasi CBT/CBA mata pelajaran <strong>Bahasa Indonesia</strong>. Nilai otomatis direkap saat ujian selesai.</p>
+          </div>
+
+          <form id="exam-start-form" class="space-y-5">
+            <div>
+              <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Siswa <span class="text-rose-600">*</span></label>
+              <input id="student-name" type="text" required placeholder="Contoh: Raditya Pratama" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas <span class="text-rose-600">*</span></label>
+                <select id="student-class" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition">
+                  <option value="">Pilih Kelas</option>
+                  <option value="IX A">Kelas IX A</option>
+                  <option value="IX B">Kelas IX B</option>
+                  <option value="IX C">Kelas IX C</option>
+                  <option value="IX D">Kelas IX D</option>
+                  <option value="VIII A">Kelas VIII A</option>
+                  <option value="VIII B">Kelas VIII B</option>
+                  <option value="VII A">Kelas VII A</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="student-number" class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor Absen <span class="text-rose-600">*</span></label>
+                <input id="student-number" type="number" min="1" max="50" required placeholder="Contoh: 12" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Mata Pelajaran TKA</label>
+              <div class="flex items-center justify-between p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/70">
+                <div>
+                  <span class="font-bold text-slate-900 text-base">Bahasa Indonesia</span>
+                  <p class="text-xs text-slate-600 mt-0.5">Paket khusus Bahasa Indonesia • UPTD SMPN 8 Pesawaran</p>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-700 text-white">25 Soal</span>
+              </div>
+              <input type="hidden" id="locked-subject" value="Bahasa Indonesia" />
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div>
+                <p class="text-sm font-semibold text-slate-800">Durasi Hitung Mundur Ujian</p>
+                <p class="text-xs text-slate-500">Default 60 menit (dapat disesuaikan untuk sesi latihan singkat).</p>
+              </div>
+              <select id="exam-duration" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="60" selected>60 Menit (Standar)</option>
+                <option value="45">45 Menit</option>
+                <option value="30">30 Menit</option>
+                <option value="15">15 Menit (Latihan Cepat)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white font-bold text-base shadow-sm transition flex items-center justify-center gap-2">
+              <span>Mulai Ujian TKA Sekarang</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Panduan Bentuk Soal</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-1 mb-4">Tipe Soal CBT / CBA yang Diuji</h3>
+            <div class="space-y-3.5 text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="font-bold text-slate-900 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+                  Pilihan Ganda Sederhana (PG)
+                </div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Pilih <strong>satu</strong> opsi jawaban yang paling tepat (A, B, C, atau D).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="font-bold text-slate-900 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                  Pilihan Ganda Kompleks MCMA
+                </div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Centang <strong>lebih dari satu</strong> pilihan jawaban yang benar sesuai stimulus soal.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="font-bold text-slate-900 flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                  Pilihan Ganda Kompleks Kategori
+                </div>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Tentukan pilihan <strong>Benar / Salah</strong> atau <strong>Sesuai / Tidak Sesuai</strong> pada setiap baris pernyataan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-brand-800 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-xs">
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">Bank Soal Siap Pakai</p>
+            <h3 class="text-lg font-bold mt-1">UPTD SMPN 8 Pesawaran — TKA 2027</h3>
+            <p class="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
+              Tersedia paket 25 soal Matematika dan 25 soal Bahasa Indonesia lengkap dengan stimulus, tabel data, kunci jawaban, serta pembahasan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAMPILAN 2: RUANG UJIAN CBT / CBA -->
+    <section id="view-exam" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <div><span class="text-slate-500">Peserta:</span><strong id="exam-meta-name" class="text-slate-900 ml-1">-</strong></div>
+          <span class="text-slate-300 hidden sm:inline">|</span>
+          <div><span class="text-slate-500">Kelas / Absen:</span><strong id="exam-meta-class" class="text-slate-900 ml-1">-</strong></div>
+          <span class="text-slate-300 hidden sm:inline">|</span>
+          <div><span class="text-slate-500">Mapel:</span><span id="exam-meta-subject" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-100 text-brand-800 ml-1">-</span></div>
+        </div>
+        <button id="btn-finish-exam-top" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-2xs">
+          Selesai &amp; Kumpulkan Jawaban
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="question-number-pill" class="px-3 py-1 rounded-xl bg-brand-700 text-white text-sm font-bold">Soal No. 1</span>
+              <span id="question-type-badge" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">Pilihan Ganda Sederhana</span>
+              <span id="question-topic-badge" class="text-xs text-slate-500 font-medium"></span>
+            </div>
+            <button id="btn-toggle-doubt" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+              <input id="doubt-checkbox" type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 pointer-events-none" />
+              <span>Ragu-Ragu</span>
+            </button>
+          </div>
+
+          <div id="question-stimulus-box" class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-brand-800 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Stimulus / Konteks Bacaan</span>
+            </div>
+            <p id="question-stimulus-text" class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"></p>
+            <div id="question-table-wrapper" class="hidden overflow-x-auto pt-1"></div>
+          </div>
+
+          <div>
+            <p id="question-prompt" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></p>
+            <p id="question-instruction" class="text-xs font-medium text-slate-500 mt-1"></p>
+          </div>
+
+          <div id="question-options-container" class="space-y-3"></div>
+
+          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev-question" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button id="btn-clear-answer" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+              Kosongkan Jawaban
+            </button>
+
+            <button id="btn-next-question" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white transition shadow-2xs">
+              <span>Berikutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">Navigasi Nomor Soal</h3>
+            <span id="answered-summary-text" class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">0 / 25 Terjawab</span>
+          </div>
+
+          <div id="question-nav-grid" class="grid grid-cols-5 gap-2"></div>
+
+          <div class="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+            <div class="font-semibold text-slate-700">Keterangan Status:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md bg-emerald-600 inline-block shrink-0"></span><span>Sudah Dijawab</span></div>
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md bg-amber-400 inline-block shrink-0"></span><span>Ragu-Ragu</span></div>
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md bg-white border border-slate-300 inline-block shrink-0"></span><span>Belum Dijawab</span></div>
+              <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md ring-2 ring-brand-700 bg-brand-50 inline-block shrink-0"></span><span>Soal Aktif</span></div>
+            </div>
+          </div>
+
+          <button id="btn-finish-exam-side" type="button" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-2xs">
+            Kumpulkan Ujian Sekarang
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAMPILAN 3: REKAP NILAI & PEMBAHASAN -->
+    <section id="view-result" class="hidden space-y-6">
+      <div id="gsheet-sync-banner" class="rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 no-print bg-slate-100 border-slate-200 text-slate-800">
+        <div class="flex items-center gap-3 text-sm">
+          <span id="gsheet-sync-icon" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></span>
+          <span id="gsheet-sync-text" class="font-medium">Memeriksa status penyimpanan ke Google Sheets...</span>
+        </div>
+        <button id="btn-retry-gsheet" type="button" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white transition">
+          Kirim Ulang ke Google Sheets
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Hasil Latihan TKA Selesai</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Rekapitulasi Nilai Peserta</h2>
+            <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+              <span>Nama: <strong id="res-name" class="text-slate-900">-</strong></span>
+              <span>•</span>
+              <span>Kelas / Absen: <strong id="res-class" class="text-slate-900">-</strong></span>
+              <span>•</span>
+              <span>Mapel: <strong id="res-subject" class="text-brand-800">-</strong></span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button id="btn-print-result" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white transition shadow-2xs">
+              <span>Cetak / Simpan PDF</span>
+            </button>
+            <button id="btn-download-txt" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition">
+              <span>Unduh Ringkasan (.TXT)</span>
+            </button>
+            <button id="btn-back-lobby" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+              Ujian Baru
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+          <div class="p-4 rounded-2xl bg-brand-50 border border-brand-100">
+            <p class="text-xs font-semibold text-brand-800">Nilai Akhir</p>
+            <p id="res-score" class="text-3xl font-extrabold text-brand-900 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <p class="text-xs font-semibold text-emerald-800">Jawaban Benar</p>
+            <p id="res-correct" class="text-3xl font-extrabold text-emerald-700 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100">
+            <p class="text-xs font-semibold text-rose-800">Salah / Belum Dijawab</p>
+            <p id="res-wrong" class="text-3xl font-extrabold text-rose-700 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-semibold text-slate-600">Total Butir Soal</p>
+            <p id="res-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900">Rincian Jawaban, Kunci &amp; Pembahasan</h3>
+        <div id="result-breakdown-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAMPILAN 4: MODE GURU (TERKUNCI PIN + PEMBUAT FILE KHUSUS SISWA) -->
+    <section id="view-teacher" class="hidden space-y-6">
+
+      <!-- INTEGRASI GOOGLE SHEETS & PEMBUAT FILE KHUSUS SISWA -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              Mode Guru Terverifikasi PIN
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Pengaturan Rekap Google Sheets &amp; Keamanan</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Tempelkan URL Web App Google Apps Script (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">.../exec</code>) Anda, atur PIN Guru, lalu unduh <strong>File HTML Khusus Siswa</strong> yang tidak memiliki menu Mode Guru maupun editor soal.
+            </p>
+          </div>
+
+          <button id="btn-close-teacher" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white transition">
+            Kembali ke Beranda
+          </button>
+        </div>
+
+        <form id="gsheet-config-form" class="space-y-4">
+          <div>
+            <label for="gsheet-webhook-url" class="block text-xs font-bold text-slate-700 mb-1.5">
+              URL Google Apps Script Web App (<span class="text-emerald-700">berakhiran /exec</span>)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="gsheet-webhook-url" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-2xs shrink-0">
+                Simpan Tautan
+              </button>
+              <button id="btn-test-gsheet" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 transition shrink-0">
+                Tes Kirim Data
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Pengaturan PIN Mode Guru -->
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-amber-950">PIN Pengunci Mode Guru (Default: <span class="font-mono">882027</span>)</p>
+            <p class="text-xs text-amber-900 mt-0.5">Ubah PIN 4–12 angka agar hanya admin/guru yang dapat membuka panel ini di perangkat sekolah.</p>
+          </div>
+          <form id="pin-change-form" class="flex items-center gap-2 shrink-0">
+            <input id="new-pin-input" type="text" inputmode="numeric" pattern="[0-9]{4,12}" maxlength="12" placeholder="PIN baru (4-12 angka)" class="w-44 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-mono font-bold text-slate-900" />
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 transition">Ubah PIN</button>
+          </form>
+        </div>
+
+        <!-- Dua Opsi Ekspor File HTML -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Paling Aman untuk Dibagikan</span>
+              <p class="text-sm font-bold text-emerald-950 mt-0.5">1. Unduh HTML Khusus Siswa (Tanpa Mode Guru)</p>
+              <p class="text-xs text-emerald-900 mt-1 leading-relaxed">
+                Menghapus seluruh tombol &amp; kode Mode Guru dari file siswa, sekaligus menanamkan URL Google Sheets dan bank soal terbaru Anda secara permanen.
+              </p>
+            </div>
+            <button id="btn-export-student-html" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white transition shadow-2xs">
+              Unduh File Khusus Siswa (.HTML)
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-800">Cadangan Perangkat Guru</span>
+              <p class="text-sm font-bold text-brand-950 mt-0.5">2. Unduh Master HTML Guru (Terkunci PIN)</p>
+              <p class="text-xs text-brand-900 mt-1 leading-relaxed">
+                Menyimpan salinan master lengkap dengan Mode Guru terkunci PIN, URL Google Sheets, dan seluruh perubahan bank soal Anda.
+              </p>
+            </div>
+            <button id="btn-export-teacher-html" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white transition shadow-2xs">
+              Unduh Master File Guru (.HTML)
+            </button>
+          </div>
+        </div>
+
+        <!-- Log Cadangan Lokal -->
+        <div class="pt-4 border-t border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Log Cadangan Nilai di Peramban Ini (<span id="local-history-count">0</span> data)</h3>
+              <p class="text-xs text-slate-500">Cadangan otomatis setiap pengerjaan di perangkat ini (dapat diunduh ke format Excel/CSV kapan saja).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-export-history-csv" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white transition">
+                Unduh Rekap Lokal (.CSV / Excel)
+              </button>
+              <button id="btn-clear-local-history" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
+                Hapus Log Lokal
+              </button>
+            </div>
+          </div>
+          <div id="local-history-table-wrapper" class="overflow-x-auto border border-slate-200 rounded-xl max-h-60"></div>
+        </div>
+      </div>
+
+      <!-- KELOLA BANK SOAL -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Panel Manajemen Bank Soal</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-2">Tambah &amp; Edit Butir Soal</h2>
+            <p class="text-sm text-slate-600 mt-1">Kelola butir soal Matematika dan Bahasa Indonesia untuk paket latihan TKA 2027.</p>
+          </div>
+          <button id="btn-reset-bank" type="button" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition">
+            Reset Bank Soal Bawaan
+          </button>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="teacher-tab-mat" type="button" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-800 shadow-2xs transition">
+              Matematika (<span id="teacher-count-mat">0</span>)
+            </button>
+            <button id="teacher-tab-bin" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+              Bahasa Indonesia (<span id="teacher-count-bin">0</span>)
+            </button>
+          </div>
+          <button id="btn-new-question" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white transition shadow-2xs">
+            <span>+ Tambah Butir Soal Baru</span>
+          </button>
+        </div>
+
+        <div id="teacher-editor-card" class="hidden mt-6 bg-slate-50 border-2 border-brand-200 rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 id="editor-form-title" class="text-lg font-bold text-slate-900">Tambah Butir Soal</h3>
+            <button id="btn-cancel-edit" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Tutup Form</button>
+          </div>
+
+          <form id="question-editor-form" class="space-y-4">
+            <input type="hidden" id="edit-question-id" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="edit-subject" class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran</label>
+                <select id="edit-subject" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium">
+                  <option value="Matematika">Matematika</option>
+                  <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                </select>
+              </div>
+              <div>
+                <label for="edit-type" class="block text-xs font-bold text-slate-700 mb-1">Tipe Soal CBT/CBA</label>
+                <select id="edit-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium">
+                  <option value="PG">Pilihan Ganda Sederhana (PG)</option>
+                  <option value="PGK_MCMA">Pilihan Ganda Kompleks MCMA</option>
+                  <option value="PGK_KATEGORI">Pilihan Ganda Kompleks Kategori</option>
+                </select>
+              </div>
+              <div>
+                <label for="edit-topic" class="block text-xs font-bold text-slate-700 mb-1">Kompetensi / Indikator</label>
+                <input id="edit-topic" type="text" required placeholder="Contoh: Aljabar & Persamaan Linear" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="edit-stimulus" class="block text-xs font-bold text-slate-700 mb-1">Stimulus / Teks Bacaan / Konteks Soal</label>
+              <textarea id="edit-stimulus" rows="3" required placeholder="Tuliskan stimulus, wacana, atau konteks masalah..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+            </div>
+
+            <div>
+              <label for="edit-prompt" class="block text-xs font-bold text-slate-700 mb-1">Pertanyaan Butir Soal</label>
+              <input id="edit-prompt" type="text" required placeholder="Tuliskan pertanyaan utama..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+            </div>
+
+            <div id="editor-mc-section" class="space-y-3 bg-white p-4 rounded-xl border border-slate-200">
+              <p class="text-xs font-bold text-slate-700">Opsi Jawaban (A, B, C, D) &amp; Penentuan Kunci Benar</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex items-center gap-2">
+                  <input id="mc-correct-0" type="checkbox" class="mc-correct-check w-4 h-4 rounded text-emerald-600" />
+                  <span class="text-xs font-bold text-slate-600 w-5">A.</span>
+                  <input id="mc-opt-0" type="text" placeholder="Pilihan A" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="mc-correct-1" type="checkbox" class="mc-correct-check w-4 h-4 rounded text-emerald-600" />
+                  <span class="text-xs font-bold text-slate-600 w-5">B.</span>
+                  <input id="mc-opt-1" type="text" placeholder="Pilihan B" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="mc-correct-2" type="checkbox" class="mc-correct-check w-4 h-4 rounded text-emerald-600" />
+                  <span class="text-xs font-bold text-slate-600 w-5">C.</span>
+                  <input id="mc-opt-2" type="text" placeholder="Pilihan C" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="mc-correct-3" type="checkbox" class="mc-correct-check w-4 h-4 rounded text-emerald-600" />
+                  <span class="text-xs font-bold text-slate-600 w-5">D.</span>
+                  <input id="mc-opt-3" type="text" placeholder="Pilihan D" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500">Untuk PG: centang satu jawaban benar. Untuk PGK MCMA: centang semua jawaban yang benar.</p>
+            </div>
+
+            <div id="editor-cat-section" class="hidden space-y-3 bg-white p-4 rounded-xl border border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs font-bold text-slate-700">Pernyataan &amp; Kunci Kategori per Baris</p>
+                <select id="cat-label-pair" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">
+                  <option value="Benar|Salah">Label: Benar / Salah</option>
+                  <option value="Sesuai|Tidak Sesuai">Label: Sesuai / Tidak Sesuai</option>
+                </select>
+              </div>
+              <div class="space-y-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                  <span class="text-xs font-bold text-slate-500 sm:col-span-1">1.</span>
+                  <input id="cat-stmt-0" type="text" placeholder="Pernyataan ke-1" class="sm:col-span-8 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                  <select id="cat-ans-0" class="sm:col-span-3 px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-bold"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                  <span class="text-xs font-bold text-slate-500 sm:col-span-1">2.</span>
+                  <input id="cat-stmt-1" type="text" placeholder="Pernyataan ke-2" class="sm:col-span-8 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                  <select id="cat-ans-1" class="sm:col-span-3 px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-bold"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                  <span class="text-xs font-bold text-slate-500 sm:col-span-1">3.</span>
+                  <input id="cat-stmt-2" type="text" placeholder="Pernyataan ke-3" class="sm:col-span-8 px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+                  <select id="cat-ans-2" class="sm:col-span-3 px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-bold"></select>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="edit-explanation" class="block text-xs font-bold text-slate-700 mb-1">Pembahasan Jawaban</label>
+              <textarea id="edit-explanation" rows="2" required placeholder="Tuliskan penjelasan langkah penyelesaian atau alasan kunci jawaban..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button type="button" id="btn-cancel-form" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition">Batal</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-2xs">Simpan Butir Soal</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="teacher-question-list" class="mt-6 space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 text-center text-xs text-slate-500 no-print">
+    UPTD SMPN 8 Pesawaran • Simulasi Tes Kemampuan Akademik (TKA) SMP/MTs Tahun 2027 (CBA/CBT)
+  </footer>
+
+  <script id="main-app-script">
+    const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+    const DEFAULT_TEACHER_PIN = "882027";
+    const STUDENT_ONLY_MODE = false;
+
+    const DEFAULT_QUESTION_BANK = [
+  {
+    "id": "BIN-01",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Gagasan Utama Teks Informasi",
+    "stimulus": "Kebiasaan memilah sampah dari rumah membantu mengurangi beban tempat pembuangan akhir (TPA). Sampah organik seperti sisa sayuran dan daun kering dapat diolah menjadi kompos, sedangkan sampah anorganik bersih seperti botol plastik dan kertas dapat disalurkan ke bank sampah untuk didaur ulang.",
+    "table": null,
+    "prompt": "Apa gagasan utama paragraf tersebut?",
+    "options": [
+      "Cara mengolah sisa sayuran menjadi pupuk kompos.",
+      "Manfaat memilah sampah dari rumah dalam mengurangi beban TPA.",
+      "Peran bank sampah dalam menampung botol plastik bekas.",
+      "Permasalahan penumpukan sampah di tempat pembuangan akhir."
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Kalimat pertama menjadi inti paragraf tentang manfaat memilah sampah dari rumah dalam mengurangi beban TPA."
+  },
+  {
+    "id": "BIN-02",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_MCMA",
+    "topic": "Informasi Tersurat & Inferensi Bacaan",
+    "stimulus": "Membaca buku cetak sebelum tidur sering dikaitkan dengan kualitas istirahat yang lebih baik dibandingkan menatap layar gawai. Cahaya biru dari layar gawai dapat menghambat produksi melatonin, hormon yang membantu tubuh merasa mengantuk.",
+    "table": null,
+    "prompt": "Pilihlah semua informasi yang sesuai dengan teks bacaan di atas!",
+    "options": [
+      "Cahaya biru pada layar gawai dapat menghambat produksi melatonin.",
+      "Melatonin berperan membantu tubuh merasakan kantuk.",
+      "Membaca buku cetak pasti menyembuhkan semua gangguan tidur.",
+      "Teks membandingkan kebiasaan sebelum tidur antara membaca buku cetak dan menatap layar gawai."
+    ],
+    "correctAnswers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Pernyataan 1, 2, dan 4 sesuai dengan isi bacaan."
+  },
+  {
+    "id": "BIN-03",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Makna Kata dalam Konteks Kalimat",
+    "stimulus": "Pemerintah daerah bersama komite sekolah mengajak warga untuk berpartisipasi aktif dalam kegiatan penanaman pohon di sekitar bantaran sungai.",
+    "table": null,
+    "prompt": "Makna kata berpartisipasi pada kalimat tersebut yang paling tepat adalah...",
+    "options": [
+      "mengawasi",
+      "berperan serta",
+      "mendanai",
+      "menertibkan"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Berpartisipasi berarti ikut berperan atau turut serta."
+  },
+  {
+    "id": "BIN-04",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_KATEGORI",
+    "topic": "Unsur Intrinsik & Amanat Teks Naratif",
+    "stimulus": "Setiap sore Raka menyempatkan diri merapikan meja belajar dan menyiapkan buku pelajaran untuk keesokan hari. Meskipun terkadang lelah setelah berlatih futsal, ia tetap membiasakan langkah kecil tersebut agar paginya berjalan tenang dan tidak terburu-buru.",
+    "table": null,
+    "prompt": "Tentukan ketepatan penilaian berikut berdasarkan kutipan cerita!",
+    "categoryLabels": [
+      "Benar",
+      "Salah"
+    ],
+    "statements": [
+      "Tokoh Raka digambarkan memiliki sikap disiplin dan teratur.",
+      "Raka menyiapkan perlengkapan sekolah hanya saat hari libur.",
+      "Kebiasaan sore Raka bertujuan membantu kelancaran aktivitas pada pagi hari."
+    ],
+    "correctCategories": [
+      0,
+      1,
+      0
+    ],
+    "explanation": "Raka melakukannya setiap sore, bukan hanya saat hari libur."
+  },
+  {
+    "id": "BIN-05",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Ketepatan Penggunaan Tanda Baca",
+    "stimulus": "Dalam kegiatan gelar karya siswa, stan kelas IX menampilkan anyaman bambu, lukisan cat air, kerajinan tanah liat, dan minuman jahe hangat.",
+    "table": null,
+    "prompt": "Penggunaan tanda koma pada kalimat tersebut tepat karena...",
+    "options": [
+      "memisahkan anak kalimat yang mendahului induk kalimat",
+      "memisahkan unsur-unsur dalam suatu pemerincian",
+      "mengapit keterangan tambahan di tengah kalimat",
+      "dipakai sebelum kata penghubung antarkalimat"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Tanda koma memisahkan unsur-unsur pemerincian lebih dari dua unsur."
+  },
+  {
+    "id": "BIN-06",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Membaca Tabel / Data Informasi",
+    "stimulus": "Perhatikan rekapitulasi jumlah pengunjung perpustakaan sekolah selama empat hari berikut.",
+    "table": {
+      "headers": [
+        "Hari",
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis"
+      ],
+      "rows": [
+        [
+          "Jumlah Pengunjung",
+          "42",
+          "58",
+          "51",
+          "69"
+        ]
+      ]
+    },
+    "prompt": "Berdasarkan tabel tersebut, simpulan yang paling tepat adalah...",
+    "options": [
+      "Jumlah pengunjung terendah terjadi pada hari Kamis.",
+      "Jumlah pengunjung pada hari Selasa lebih sedikit daripada hari Senin.",
+      "Kenaikan pengunjung tertinggi terjadi antara hari Rabu ke Kamis.",
+      "Setiap hari jumlah pengunjung selalu menurun."
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "Rabu (51) ke Kamis (69) naik 18 pengunjung, kenaikan tertinggi."
+  },
+  {
+    "id": "BIN-07",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_MCMA",
+    "topic": "Ciri Kalimat Efektif & Kata Baku",
+    "stimulus": "Perhatikan kalimat berikut: \"Para siswa-siswi diimbau untuk segera mengunggah tugas proyek ke portal pembelajaran sebelum batas waktu berakhir.\"",
+    "table": null,
+    "prompt": "Pilihlah semua perbaikan yang membuat kalimat tersebut lebih efektif dan tepat secara ejaan!",
+    "options": [
+      "Menghilangkan salah satu kata jamak (\"Para\" atau \"siswa-siswi\") agar tidak pleonasme.",
+      "Mempertahankan bentuk baku \"mengunggah\" sesuai KBBI.",
+      "Mengubah kata \"mengunggah\" menjadi \"mengupload\" agar lebih ringkas.",
+      "Menghapus seluruh tanda baca titik di akhir kalimat."
+    ],
+    "correctAnswers": [
+      0,
+      1
+    ],
+    "explanation": "Hindari pemborosan jamak ganda dan gunakan kata baku \"mengunggah\"."
+  },
+  {
+    "id": "BIN-08",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Menentukan Tujuan Teks Eksposisi",
+    "stimulus": "Sarapan bergizi seimbang yang mengandung karbohidrat kompleks, protein, serat, dan air putih membantu menjaga konsentrasi belajar siswa di sekolah. Siswa yang terbiasa sarapan cenderung lebih sigap mengikuti pelajaran jam pertama.",
+    "table": null,
+    "prompt": "Tujuan penulisan kutipan teks tersebut adalah...",
+    "options": [
+      "menghibur pembaca dengan kisah pengalaman sarapan pagi",
+      "memaparkan pentingnya sarapan bergizi bagi konsentrasi belajar siswa",
+      "memerintahkan penjual makanan untuk menurunkan harga sarapan",
+      "menceritakan kronologi pembuatan menu sarapan di rumah"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Teks eksposisi memaparkan manfaat sarapan bergizi bagi konsentrasi siswa."
+  },
+  {
+    "id": "BIN-09",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_KATEGORI",
+    "topic": "Fakta dan Opini dalam Teks",
+    "stimulus": "(1) Air mendidih pada suhu 100°C pada tekanan udara standar 1 atm.\n(2) Kegiatan kunjungan edukasi ke museum adalah program paling seru di sekolah.\n(3) Perpustakaan UPTD SMPN 8 Pesawaran memiliki rak buku fiksi dan nonfiksi.",
+    "table": null,
+    "prompt": "Klasifikasikan setiap kalimat berikut ke dalam kategori Fakta atau Opini!",
+    "categoryLabels": [
+      "Fakta",
+      "Opini"
+    ],
+    "statements": [
+      "Kalimat (1): Air mendidih pada suhu 100°C pada tekanan udara standar 1 atm.",
+      "Kalimat (2): Kegiatan kunjungan edukasi ke museum adalah program paling seru di sekolah.",
+      "Kalimat (3): Perpustakaan UPTD SMPN 8 Pesawaran memiliki rak buku fiksi dan nonfiksi."
+    ],
+    "correctCategories": [
+      0,
+      1,
+      0
+    ],
+    "explanation": "Kalimat (1) dan (3) objektif (Fakta), kalimat (2) subjektif (Opini)."
+  },
+  {
+    "id": "BIN-10",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Menyimpulkan Pesan / Amanat",
+    "stimulus": "Dalam sebuah diskusi kelompok, Nisa mendengarkan pendapat setiap anggota dengan saksama sebelum menyampaikan usulannya. Ia juga menghargai perbedaan ide agar keputusan kelompok dapat diterima semua pihak.",
+    "table": null,
+    "prompt": "Sikap positif yang dapat diteladani dari tokoh Nisa adalah...",
+    "options": [
+      "memaksakan pendapat pribadi agar selalu menang",
+      "menyela pembicaraan orang lain saat berdiskusi",
+      "mendengarkan secara aktif dan menghargai perbedaan pendapat",
+      "menyerahkan seluruh tugas kelompok kepada ketua kelas"
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "Nisa mencontohkan sikap menghargai pendapat dalam diskusi."
+  },
+  {
+    "id": "BIN-11",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Menentukan Kalimat Utama & Penjelas",
+    "stimulus": "Tanaman obat keluarga (TOGA) mudah ditanam di pekarangan sempit. Jahe, kunyit, dan temulawak dapat tumbuh baik di pot maupun polybag. Selain memperindah halaman, tanaman tersebut bermanfaat untuk meracik minuman herbal tradisional.",
+    "table": null,
+    "prompt": "Kalimat utama paragraf tersebut terdapat pada...",
+    "options": [
+      "kalimat pertama",
+      "kalimat kedua",
+      "kalimat ketiga",
+      "tidak memiliki kalimat utama"
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Paragraf deduktif dengan kalimat utama di awal paragraf."
+  },
+  {
+    "id": "BIN-12",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_MCMA",
+    "topic": "Mengevaluasi Isi Teks Prosedur",
+    "stimulus": "Petunjuk mencuci tangan yang baik: (1) Basahi tangan dengan air bersih mengalir. (2) Tuangkan sabun secukupnya lalu gosok telapak, punggung tangan, dan sela jari minimal 20 detik. (3) Bilas hingga bersih dan keringkan dengan kain bersih atau tisu.",
+    "table": null,
+    "prompt": "Pilihlah semua langkah atau ketentuan yang tercantum dalam petunjuk tersebut!",
+    "options": [
+      "Menggunakan air bersih yang mengalir saat membasahi tangan.",
+      "Menggosok bagian tangan termasuk sela jari minimal selama 20 detik.",
+      "Mengeringkan tangan menggunakan kain bersih atau tisu setelah dibilas.",
+      "Merendam tangan di air diam selama satu jam tanpa sabun."
+    ],
+    "correctAnswers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Tiga langkah pertama sesuai dengan prosedur pada stimulus."
+  },
+  {
+    "id": "BIN-13",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Majas / Gaya Bahasa dalam Teks Sastra",
+    "stimulus": "Angin pagi berbisik lembut menyapa dedaunan jambu di halaman belakang sekolah, seolah mengajak memulai hari dengan semangat baru.",
+    "table": null,
+    "prompt": "Majas yang menonjol pada kalimat tersebut adalah...",
+    "options": [
+      "personifikasi",
+      "hiperbola",
+      "metafora",
+      "litotes"
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Benda mati (angin) diberi sifat insani seperti berbisik dan menyapa (personifikasi)."
+  },
+  {
+    "id": "BIN-14",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_KATEGORI",
+    "topic": "Menilai Kejelasan Informasi dalam Pengumuman",
+    "stimulus": "PENGUMUMAN: Kegiatan literasi bersama di perpustakaan sekolah dilaksanakan pada Jumat, 27 November 2026 pukul 07.30 WIB. Peserta diharapkan membawa buku bacaan masing-masing dan hadir 10 menit sebelum acara dimulai.",
+    "table": null,
+    "prompt": "Tentukan ketepatan informasi berikut berdasarkan pengumuman di atas!",
+    "categoryLabels": [
+      "Benar",
+      "Salah"
+    ],
+    "statements": [
+      "Kegiatan literasi dijadwalkan pada hari Jumat pukul 07.30 WIB.",
+      "Peserta diimbau hadir sekitar pukul 07.20 WIB (10 menit sebelum mulai).",
+      "Peserta dilarang membawa buku bacaan sendiri dari rumah."
+    ],
+    "correctCategories": [
+      0,
+      0,
+      1
+    ],
+    "explanation": "Peserta justru diharapkan membawa buku bacaan masing-masing."
+  },
+  {
+    "id": "BIN-15",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Hubungan Antarkalimat (Sebab-Akibat)",
+    "stimulus": "Curah hujan tinggi mengguyur wilayah hulu selama dua hari berturut-turut. ... , debit air sungai meningkat dan beberapa ruas jalan rendah tergenang.",
+    "table": null,
+    "prompt": "Kata penghubung antarkalimat yang paling tepat untuk melengkapi bagian rumpang adalah...",
+    "options": [
+      "Sebaliknya",
+      "Akibatnya",
+      "Namun",
+      "Sementara itu"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Menunjukkan hubungan sebab-akibat sehingga konjungsi \"Akibatnya\" paling tepat."
+  },
+  {
+    "id": "BIN-16",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Menyimpulkan Isi Teks Biografi Singkat",
+    "stimulus": "Sejak kecil, Laila gemar mencatat pengamatan alam di buku harian. Ketekunannya menulis laporan ilmiah membawanya meraih juara karya tulis remaja tingkat kabupaten dan menginspirasi teman-temannya untuk giat meneliti lingkungan sekitar.",
+    "table": null,
+    "prompt": "Simpulan yang tepat dari kutipan biografi singkat tersebut adalah...",
+    "options": [
+      "Kebiasaan menulis sejak kecil dapat menumbuhkan prestasi dan menginspirasi orang lain.",
+      "Lomba karya tulis hanya dapat diikuti oleh siswa yang tinggal di kota besar.",
+      "Mencatat pengamatan alam tidak berpengaruh terhadap keterampilan menulis.",
+      "Laila berhenti menulis setelah memenangi lomba tingkat kabupaten."
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Ketekunan menulis menghasilkan prestasi dan menginspirasi sesama."
+  },
+  {
+    "id": "BIN-17",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_MCMA",
+    "topic": "Penulisan Huruf Kapital & Kata Depan",
+    "stimulus": "Perhatikan kalimat berikut: \"Pada hari Senin pagi, kepala sekolah dan guru pembina upacara menyampaikan amanat di lapangan upacara.\"",
+    "table": null,
+    "prompt": "Pilihlah semua pernyataan yang tepat terkait kaidah ejaan pada kalimat tersebut!",
+    "options": [
+      "Nama hari \"Senin\" diawali dengan huruf kapital.",
+      "Kata depan \"di\" pada \"di lapangan\" ditulis terpisah dari kata yang mengikutinya.",
+      "Semua kata benda umum pada kalimat tersebut wajib ditulis dengan huruf kapital di awal kata.",
+      "Tanda koma setelah keterangan waktu di awal kalimat membantu memisahkan bagian kalimat."
+    ],
+    "correctAnswers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Nama hari kapital, kata depan \"di\" dipisah, dan koma setelah keterangan awal tepat."
+  },
+  {
+    "id": "BIN-18",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Mengidentifikasi Sudut Pandang Pencerita",
+    "stimulus": "Aku melangkah pelan menyusuri lorong perpustakaan yang sepi. Di sudut ruangan, aroma kertas tua bercampur sinar matahari pagi membuatku betah berlama-lama.",
+    "table": null,
+    "prompt": "Sudut pandang yang digunakan dalam kutipan tersebut adalah...",
+    "options": [
+      "orang pertama pelaku utama (\"aku\")",
+      "orang kedua sapaan (\"kamu\")",
+      "orang ketiga serba tahu (\"mereka\")",
+      "campuran orang kedua dan ketiga"
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Kata ganti \"aku\" menunjukkan sudut pandang orang pertama pelaku utama."
+  },
+  {
+    "id": "BIN-19",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_KATEGORI",
+    "topic": "Menafsirkan Isi Grafik / Rekap Kegiatan",
+    "stimulus": "Ekstrakurikuler di sekolah diikuti oleh sejumlah siswa: Pramuka (45 siswa), PMR (24 siswa), dan KIR (18 siswa).",
+    "table": {
+      "headers": [
+        "Ekstrakurikuler",
+        "Pramuka",
+        "PMR",
+        "KIR"
+      ],
+      "rows": [
+        [
+          "Jumlah Peserta",
+          "45",
+          "24",
+          "18"
+        ]
+      ]
+    },
+    "prompt": "Tentukan kesesuaian setiap pernyataan berikut dengan tabel data ekstrakurikuler!",
+    "categoryLabels": [
+      "Sesuai",
+      "Tidak Sesuai"
+    ],
+    "statements": [
+      "Pramuka memiliki jumlah peserta terbanyak dibandingkan PMR dan KIR.",
+      "Selisih peserta PMR dan KIR adalah 6 siswa.",
+      "Jumlah peserta KIR lebih banyak daripada peserta Pramuka."
+    ],
+    "correctCategories": [
+      0,
+      0,
+      1
+    ],
+    "explanation": "KIR (18) lebih sedikit dibanding Pramuka (45)."
+  },
+  {
+    "id": "BIN-20",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Menentukan Antonim / Lawan Kata",
+    "stimulus": "Siswa dianjurkan bersikap proaktif saat mengikuti pembelajaran agar pemahaman materi menjadi lebih mendalam.",
+    "table": null,
+    "prompt": "Lawan kata (antonim) yang paling tepat untuk kata proaktif dalam konteks tersebut adalah...",
+    "options": [
+      "kreatif",
+      "pasif",
+      "komunikatif",
+      "mandiri"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Antonim dari proaktif/aktif adalah pasif."
+  },
+  {
+    "id": "BIN-21",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Menyusun Kalimat Rumpang dalam Laporan",
+    "stimulus": "Setelah melakukan observasi di kebun sekolah, tim siswa mencatat kelembapan tanah, mengamati pertumbuhan bibit, dan ... hasilnya dalam bentuk laporan tertulis.",
+    "table": null,
+    "prompt": "Kata berimbuhan yang tepat untuk melengkapi bagian rumpang agar sejajar dengan predikat sebelumnya adalah...",
+    "options": [
+      "menyajikan",
+      "sajikan",
+      "penyajian",
+      "tersaji"
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Kesejajaran bentuk kata kerja aktif meN-: mencatat, mengamati, menyajikan."
+  },
+  {
+    "id": "BIN-22",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_MCMA",
+    "topic": "Menggali Informasi Teks Iklan Layanan Masyarakat",
+    "stimulus": "Iklan Layanan Masyarakat: \"Hemat Air, Selamatkan Masa Depan. Tutup keran setelah digunakan dan perbaiki kebocoran pipa sejak dini.\"",
+    "table": null,
+    "prompt": "Pilihlah semua ajakan atau pesan yang terdapat dalam iklan layanan masyarakat tersebut!",
+    "options": [
+      "Menghemat penggunaan air demi masa depan.",
+      "Menutup keran air setelah selesai digunakan.",
+      "Memperbaiki kebocoran pipa sejak dini.",
+      "Membuka keran air terus-menerus sepanjang hari."
+    ],
+    "correctAnswers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Tiga pilihan pertama memuat pesan utama iklan layanan masyarakat."
+  },
+  {
+    "id": "BIN-23",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Menentukan Latar Waktu & Suasana",
+    "stimulus": "Langit senja memerah di ufuk barat sementara suara azan magrib mulai terdengar sayup-sayup. Suasana terasa teduh saat warga bersiap pulang menuju rumah masing-masing.",
+    "table": null,
+    "prompt": "Latar waktu dan suasana yang tergambar pada kutipan tersebut adalah...",
+    "options": [
+      "tengah malam dan mencekam",
+      "menjelang malam (senja) dan teduh",
+      "tengah hari terik dan riuh",
+      "dini hari dan menegangkan"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Penanda waktu senja/magrib dan suasana teduh."
+  },
+  {
+    "id": "BIN-24",
+    "subject": "Bahasa Indonesia",
+    "type": "PGK_KATEGORI",
+    "topic": "Membedakan Ringkasan dan Ulasan",
+    "stimulus": "Buku \"Jejak Pahlawan Lokal\" menyajikan kisah perjuangan tokoh daerah secara runtut dan mudah dipahami. Bahasa yang digunakan komunikatif sehingga cocok dibaca siswa SMP.",
+    "table": null,
+    "prompt": "Tentukan ketepatan penilaian berikut berdasarkan kutipan ulasan buku!",
+    "categoryLabels": [
+      "Benar",
+      "Salah"
+    ],
+    "statements": [
+      "Kutipan tersebut menyoroti penyajian isi yang runtut dan bahasa yang komunikatif.",
+      "Pengulas menilai buku tersebut sesuai untuk dibaca oleh siswa SMP.",
+      "Kutipan tersebut menyatakan bahwa buku tidak memiliki manfaat bagi pembaca."
+    ],
+    "correctCategories": [
+      0,
+      0,
+      1
+    ],
+    "explanation": "Ulasan menonjolkan keunggulan buku dan kesesuaiannya bagi siswa SMP."
+  },
+  {
+    "id": "BIN-25",
+    "subject": "Bahasa Indonesia",
+    "type": "PG",
+    "topic": "Menyimpulkan Ide Pokok Dua Paragraf",
+    "stimulus": "Paragraf 1: Gerakan membaca 15 menit sebelum pelajaran dimulai melatih konsentrasi siswa.\nParagraf 2: Selain meningkatkan fokus, kebiasaan tersebut juga memperkaya kosakata dan pemahaman bacaan siswa.",
+    "table": null,
+    "prompt": "Benang merah (keterkaitan isi) kedua paragraf tersebut adalah...",
+    "options": [
+      "manfaat kebiasaan membaca sebelum pelajaran bagi siswa",
+      "cara menyusun jadwal pelajaran di sekolah",
+      "perbandingan harga buku bacaan di toko buku",
+      "aturan peminjaman buku di perpustakaan kota"
+    ],
+    "correctAnswers": [
+      0
+    ],
+    "explanation": "Kedua paragraf menguraikan manfaat membaca 15 menit sebelum pelajaran."
+  }
+];
+
+    const STORAGE_KEY_BANK = 'tka_smpn8_pesawaran_bank_bin_v2';
+    const STORAGE_KEY_GSHEET_URL = 'tka_smpn8_pesawaran_gsheet_url_bin_v2';
+    const STORAGE_KEY_TEACHER_PIN = 'tka_smpn8_pesawaran_pin_bin_v2';
+    const STORAGE_KEY_LOCAL_RESULTS = 'tka_smpn8_pesawaran_results_bin_v2';
+
+    let questionBank = [];
+    let currentTeacherSubject = 'Bahasa Indonesia';
+    let examSession = { studentName: '', studentClass: '', studentNumber: '', subject: 'Bahasa Indonesia', durationSeconds: 3600, remainingSeconds: 3600, timerInterval: null, questions: [], currentIndex: 0, answers: {}, doubts: {} };
+    let lastResultSummary = null;
+
+    function getGoogleScriptUrl() {
+      const saved = (localStorage.getItem(STORAGE_KEY_GSHEET_URL) || '').trim();
+      return saved || DEFAULT_GOOGLE_SCRIPT_URL.trim();
+    }
+
+    function getTeacherPin() {
+      const saved = (localStorage.getItem(STORAGE_KEY_TEACHER_PIN) || '').trim();
+      return saved || DEFAULT_TEACHER_PIN.trim();
+    }
+
+    function updateGoogleSheetIndicator() {
+      const url = getGoogleScriptUrl();
+      const badge = document.getElementById('lobby-gsheet-indicator');
+      if (!badge) return;
+      if (url) {
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600"></span><span>Rekap Google Sheets: Aktif</span>`;
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Rekap Google Sheets: Belum diatur</span>`;
+      }
+    }
+
+    function loadQuestionBank() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_BANK);
+        if (raw && !STUDENT_ONLY_MODE) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            questionBank = parsed;
+            updateSubjectCounts();
+            return;
+          }
+        }
+      } catch (err) {}
+      questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTION_BANK));
+      if (!STUDENT_ONLY_MODE) saveQuestionBank();
+      else updateSubjectCounts();
+    }
+
+    function saveQuestionBank() {
+      try { localStorage.setItem(STORAGE_KEY_BANK, JSON.stringify(questionBank)); } catch (err) {}
+      updateSubjectCounts();
+    }
+
+    function updateSubjectCounts() {
+      const matCount = questionBank.filter((q) => q.subject === 'Matematika').length;
+      const binCount = questionBank.filter((q) => q.subject === 'Bahasa Indonesia').length;
+      const badgeMat = document.getElementById('count-badge-mat');
+      const badgeBin = document.getElementById('count-badge-bin');
+      if (badgeMat) badgeMat.textContent = `${matCount} Soal`;
+      if (badgeBin) badgeBin.textContent = `${binCount} Soal`;
+      const tCountMat = document.getElementById('teacher-count-mat');
+      const tCountBin = document.getElementById('teacher-count-bin');
+      if (tCountMat) tCountMat.textContent = matCount;
+      if (tCountBin) tCountBin.textContent = binCount;
+    }
+
+    function getLocalResultHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LOCAL_RESULTS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function saveResultToLocalHistory(record) {
+      const list = getLocalResultHistory();
+      list.unshift(record);
+      try { localStorage.setItem(STORAGE_KEY_LOCAL_RESULTS, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function updateSyncBanner(state, text, showRetry = false) {
+      const banner = document.getElementById('gsheet-sync-banner');
+      const icon = document.getElementById('gsheet-sync-icon');
+      const textEl = document.getElementById('gsheet-sync-text');
+      const retryBtn = document.getElementById('btn-retry-gsheet');
+      if (!banner) return;
+      textEl.textContent = text;
+      retryBtn.classList.toggle('hidden', !showRetry);
+      if (state === 'loading') {
+        banner.className = 'rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 no-print bg-brand-50 border-brand-200 text-brand-900';
+        icon.className = 'w-2.5 h-2.5 rounded-full bg-brand-600 animate-ping shrink-0';
+      } else if (state === 'success') {
+        banner.className = 'rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 no-print bg-emerald-50 border-emerald-200 text-emerald-900';
+        icon.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
+      } else if (state === 'warning') {
+        banner.className = 'rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 no-print bg-amber-50 border-amber-200 text-amber-900';
+        icon.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+      } else {
+        banner.className = 'rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3 no-print bg-rose-50 border-rose-200 text-rose-900';
+        icon.className = 'w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0';
+      }
+    }
+
+    async function sendResultToGoogleSheets(summary) {
+      const url = getGoogleScriptUrl();
+      if (!url) {
+        updateSyncBanner('warning', 'URL Google Sheets belum diatur. Nilai tersimpan di perangkat ini.', false);
+        return false;
+      }
+      updateSyncBanner('loading', 'Mengirim data Nama, Kelas, No. Absen, dan Nilai ke Google Sheets...', false);
+      const payload = {
+        finishedAt: summary.finishedAt,
+        studentName: summary.studentName,
+        studentClass: summary.studentClass,
+        studentNumber: summary.studentNumber,
+        subject: summary.subject,
+        correctCount: summary.correctCount,
+        wrongCount: summary.wrongCount,
+        total: summary.total,
+        score: summary.score
+      };
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        updateSyncBanner('success', `Data (${summary.studentName} • ${summary.studentClass} • Absen ${summary.studentNumber} • Nilai ${summary.score}) telah terkirim ke Google Sheets.`, true);
+        showToast('Hasil ujian berhasil dikirim ke Google Sheets.', 'success');
+        return true;
+      } catch (err) {
+        updateSyncBanner('error', 'Gagal mengirim otomatis ke Google Sheets (periksa koneksi internet). Klik tombol di samping untuk kirim ulang.', true);
+        showToast('Gagal mengirim ke Google Sheets. Periksa koneksi internet.', 'error');
+        return false;
+      }
+    }
+
+    function buildExportedHtml({ studentOnly }) {
+      const urlVal = document.getElementById('gsheet-webhook-url').value.trim() || getGoogleScriptUrl();
+      if (!urlVal) {
+        showToast('Masukkan dan simpan URL Google Apps Script (/exec) terlebih dahulu.', 'error');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_GSHEET_URL, urlVal);
+      updateGoogleSheetIndicator();
+
+      const clonedDoc = document.documentElement.cloneNode(true);
+      if (studentOnly) {
+        const teacherBtn = clonedDoc.querySelector('#btn-open-teacher');
+        const teacherView = clonedDoc.querySelector('#view-teacher');
+        const pinModal = clonedDoc.querySelector('#pin-modal');
+        if (teacherBtn) teacherBtn.remove();
+        if (teacherView) teacherView.remove();
+        if (pinModal) pinModal.remove();
+      }
+
+      const serializedBank = JSON.stringify(questionBank, null, 2);
+      const currentPin = getTeacherPin();
+      let htmlString = `<!DOCTYPE html>\n${clonedDoc.outerHTML}`;
+      htmlString = htmlString.replace(
+        /const DEFAULT_GOOGLE_SCRIPT_URL = ["'][^"']*["'];/,
+        `const DEFAULT_GOOGLE_SCRIPT_URL = ${JSON.stringify(urlVal)};`
+      );
+      htmlString = htmlString.replace(
+        /const DEFAULT_TEACHER_PIN = ["'][^"']*["'];/,
+        `const DEFAULT_TEACHER_PIN = ${JSON.stringify(studentOnly ? '' : currentPin)};`
+      );
+      htmlString = htmlString.replace(
+        /const STUDENT_ONLY_MODE = (true|false);/,
+        `const STUDENT_ONLY_MODE = ${studentOnly ? 'true' : 'false'};`
+      );
+      htmlString = htmlString.replace(
+        new RegExp('const DEFAULT_QUESTION_BANK = \\[[\\s\\S]*?\\n\\s*\\];'),
+        `const DEFAULT_QUESTION_BANK = ${serializedBank};`
+      );
+
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = studentOnly
+        ? 'CBT_TKA_Bahasa_Indonesia_SMPN8_Pesawaran_KHUSUS_SISWA.html'
+        : 'CBT_TKA_Bahasa_Indonesia_SMPN8_Pesawaran_MASTER_GURU.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      showToast(
+        studentOnly
+          ? 'File HTML Khusus Siswa (tanpa Mode Guru) berhasil diunduh.'
+          : 'Master File HTML Guru (terkunci PIN) berhasil diunduh.',
+        'success'
+      );
+    }
+
+    function renderLocalHistoryTable() {
+      const list = getLocalResultHistory();
+      const countEl = document.getElementById('local-history-count');
+      const wrapEl = document.getElementById('local-history-table-wrapper');
+      if (countEl) countEl.textContent = list.length;
+      if (!wrapEl) return;
+      if (list.length === 0) {
+        wrapEl.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">Belum ada riwayat hasil ujian tersimpan di peramban ini.</div>`;
+        return;
+      }
+      const rows = list.map((r) => `
+        <tr class="border-t border-slate-200 text-xs">
+          <td class="px-3 py-2 text-slate-600 whitespace-nowrap">${escapeHtml(r.finishedAt)}</td>
+          <td class="px-3 py-2 font-semibold text-slate-900">${escapeHtml(r.studentName)}</td>
+          <td class="px-3 py-2 text-slate-700 whitespace-nowrap">${escapeHtml(r.studentClass)}</td>
+          <td class="px-3 py-2 text-center text-slate-700">${escapeHtml(r.studentNumber)}</td>
+          <td class="px-3 py-2 text-slate-700 whitespace-nowrap">${escapeHtml(r.subject)}</td>
+          <td class="px-3 py-2 text-center font-extrabold text-brand-800">${escapeHtml(r.score)}</td>
+        </tr>`).join('');
+      wrapEl.innerHTML = `
+        <table class="min-w-full border-collapse bg-white">
+          <thead class="bg-slate-100 text-xs font-bold text-slate-700 sticky top-0">
+            <tr><th class="px-3 py-2 text-left">Waktu</th><th class="px-3 py-2 text-left">Nama Siswa</th><th class="px-3 py-2 text-left">Kelas</th><th class="px-3 py-2 text-center">Absen</th><th class="px-3 py-2 text-left">Mapel</th><th class="px-3 py-2 text-center">Nilai</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function exportLocalHistoryToCsv() {
+      const list = getLocalResultHistory();
+      if (list.length === 0) { showToast('Belum ada data riwayat nilai lokal untuk diunduh.', 'info'); return; }
+      const headers = ['Waktu Selesai', 'Nama Lengkap Siswa', 'Kelas', 'Nomor Absen', 'Mata Pelajaran', 'Jawaban Benar', 'Salah / Kosong', 'Total Soal', 'Nilai Akhir'];
+      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.map(csvEscape).join(',')];
+      list.forEach((r) => {
+        lines.push([r.finishedAt, r.studentName, r.studentClass, r.studentNumber, r.subject, r.correctCount, r.wrongCount, r.total, r.score].map(csvEscape).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      a.href = url;
+      a.download = 'Rekap_Nilai_TKA_SMPN8_Pesawaran.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File CSV rekap nilai berhasil diunduh.', 'success');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colorClass = type === 'success' ? 'bg-emerald-700 text-white border-emerald-800' : type === 'error' ? 'bg-rose-700 text-white border-rose-800' : 'bg-slate-900 text-white border-slate-800';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition transform ${colorClass}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-1'); setTimeout(() => toast.remove(), 250); }, 3200);
+    }
+
+    function openConfirmModal({ title, message, okText = 'Ya, Lanjutkan', onConfirm }) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      okBtn.textContent = okText;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const cleanup = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); okBtn.removeEventListener('click', handleOk); cancelBtn.removeEventListener('click', handleCancel); };
+      const handleOk = () => { cleanup(); if (typeof onConfirm === 'function') onConfirm(); };
+      const handleCancel = () => cleanup();
+      okBtn.addEventListener('click', handleOk);
+      cancelBtn.addEventListener('click', handleCancel);
+    }
+
+    function requestTeacherAccess() {
+      if (STUDENT_ONLY_MODE) return;
+      const modal = document.getElementById('pin-modal');
+      const input = document.getElementById('pin-input-field');
+      const errMsg = document.getElementById('pin-error-msg');
+      if (!modal || !input) return;
+      input.value = '';
+      errMsg.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function switchView(viewName) {
+      ['lobby', 'exam', 'result', 'teacher'].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+      const timerBadge = document.getElementById('header-timer-badge');
+      const teacherBtn = document.getElementById('btn-open-teacher');
+      if (viewName === 'exam') {
+        timerBadge.classList.remove('hidden'); timerBadge.classList.add('flex');
+        if (teacherBtn) teacherBtn.classList.add('hidden');
+      } else {
+        timerBadge.classList.add('hidden'); timerBadge.classList.remove('flex');
+        if (teacherBtn && !STUDENT_ONLY_MODE) teacherBtn.classList.remove('hidden');
+      }
+      if (viewName === 'lobby') updateGoogleSheetIndicator();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatTime(totalSec) {
+      const safeSec = Math.max(0, totalSec);
+      const mins = Math.floor(safeSec / 60);
+      const secs = safeSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      clearInterval(examSession.timerInterval);
+      const displayEl = document.getElementById('timer-display');
+      displayEl.textContent = formatTime(examSession.remainingSeconds);
+      examSession.timerInterval = setInterval(() => {
+        examSession.remainingSeconds -= 1;
+        displayEl.textContent = formatTime(examSession.remainingSeconds);
+        const badge = document.getElementById('header-timer-badge');
+        if (examSession.remainingSeconds <= 300) {
+          badge.classList.add('border-rose-400', 'bg-rose-950/80');
+          displayEl.classList.remove('text-amber-300');
+          displayEl.classList.add('text-rose-300');
+        }
+        if (examSession.remainingSeconds <= 0) {
+          clearInterval(examSession.timerInterval);
+          showToast('Waktu ujian telah habis! Jawaban dikumpulkan otomatis.', 'info');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function startExamSession({ studentName, studentClass, studentNumber, subject, durationMinutes }) {
+      const subjectQuestions = questionBank.filter((q) => q.subject === subject);
+      if (subjectQuestions.length === 0) { showToast(`Belum ada butir soal untuk mata pelajaran ${subject}.`, 'error'); return; }
+      const totalSec = Number(durationMinutes) * 60;
+      examSession = {
+        studentName, studentClass, studentNumber, subject,
+        durationSeconds: totalSec, remainingSeconds: totalSec, timerInterval: null,
+        questions: JSON.parse(JSON.stringify(subjectQuestions)), currentIndex: 0, answers: {}, doubts: {}
+      };
+      examSession.questions.forEach((q) => {
+        examSession.answers[q.id] = q.type === 'PGK_KATEGORI' ? new Array(q.statements.length).fill(null) : [];
+        examSession.doubts[q.id] = false;
+      });
+      document.getElementById('exam-meta-name').textContent = studentName;
+      document.getElementById('exam-meta-class').textContent = `${studentClass} • No. Absen ${studentNumber}`;
+      document.getElementById('exam-meta-subject').textContent = subject;
+      switchView('exam');
+      startTimer();
+      renderCurrentQuestion();
+      renderQuestionNavGrid();
+    }
+
+    function isQuestionAnswered(question) {
+      const ans = examSession.answers[question.id];
+      if (!ans) return false;
+      if (question.type === 'PGK_KATEGORI') return Array.isArray(ans) && ans.length > 0 && ans.every((val) => val !== null && val !== undefined);
+      return Array.isArray(ans) && ans.length > 0;
+    }
+
+    function renderTableHtml(tableObj) {
+      if (!tableObj || !Array.isArray(tableObj.headers) || !Array.isArray(tableObj.rows)) return '';
+      const ths = tableObj.headers.map((h) => `<th class="px-3 py-2 text-left text-xs font-bold text-slate-800 bg-slate-100 border border-slate-200">${escapeHtml(h)}</th>`).join('');
+      const trs = tableObj.rows.map((row) => `<tr>${row.map((cell) => `<td class="px-3 py-2 text-xs sm:text-sm text-slate-700 border border-slate-200 font-medium">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('');
+      return `<table class="min-w-full border-collapse rounded-xl overflow-hidden bg-white"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+
+    function renderCurrentQuestion() {
+      const q = examSession.questions[examSession.currentIndex];
+      const idx = examSession.currentIndex;
+      const total = examSession.questions.length;
+      document.getElementById('question-number-pill').textContent = `Soal No. ${idx + 1} / ${total}`;
+      document.getElementById('question-topic-badge').textContent = q.topic ? `• ${q.topic}` : '';
+      const typeBadge = document.getElementById('question-type-badge');
+      const instructionEl = document.getElementById('question-instruction');
+      if (q.type === 'PG') { typeBadge.textContent = 'Pilihan Ganda Sederhana'; instructionEl.textContent = 'Pilih satu jawaban yang paling tepat.'; }
+      else if (q.type === 'PGK_MCMA') { typeBadge.textContent = 'Pilihan Ganda Kompleks (MCMA)'; instructionEl.textContent = 'Pilih satu atau lebih jawaban yang benar.'; }
+      else { typeBadge.textContent = 'Pilihan Ganda Kompleks Kategori'; instructionEl.textContent = 'Pilih kategori yang tepat pada setiap baris pernyataan.'; }
+
+      const isDoubt = Boolean(examSession.doubts[q.id]);
+      document.getElementById('doubt-checkbox').checked = isDoubt;
+      const doubtBtn = document.getElementById('btn-toggle-doubt');
+      doubtBtn.classList.toggle('bg-amber-400', isDoubt);
+      doubtBtn.classList.toggle('text-slate-950', isDoubt);
+      doubtBtn.classList.toggle('border-amber-500', isDoubt);
+
+      document.getElementById('question-stimulus-text').textContent = q.stimulus || '';
+      const tableWrapper = document.getElementById('question-table-wrapper');
+      if (q.table) { tableWrapper.innerHTML = renderTableHtml(q.table); tableWrapper.classList.remove('hidden'); }
+      else { tableWrapper.innerHTML = ''; tableWrapper.classList.add('hidden'); }
+
+      document.getElementById('question-prompt').textContent = q.prompt || '';
+      const optionsContainer = document.getElementById('question-options-container');
+      optionsContainer.innerHTML = '';
+      const currentAns = examSession.answers[q.id] || [];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      if (q.type === 'PG') {
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = currentAns.includes(optIdx);
+          const label = document.createElement('label');
+          label.className = `flex items-start gap-3.5 p-4 rounded-2xl border-2 cursor-pointer transition ${isSelected ? 'border-brand-600 bg-brand-50/70' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'}`;
+          label.innerHTML = `<input type="radio" name="pg-option-${q.id}" value="${optIdx}" ${isSelected ? 'checked' : ''} class="mt-1 w-4 h-4 text-brand-700 focus:ring-brand-600" /><span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-bold shrink-0 ${isSelected ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-700'}">${letters[optIdx] || optIdx + 1}</span><span class="text-sm sm:text-base text-slate-800 leading-relaxed flex-1">${escapeHtml(optText)}</span>`;
+          label.querySelector('input').addEventListener('change', () => { examSession.answers[q.id] = [optIdx]; renderCurrentQuestion(); renderQuestionNavGrid(); });
+          optionsContainer.appendChild(label);
+        });
+      } else if (q.type === 'PGK_MCMA') {
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = currentAns.includes(optIdx);
+          const label = document.createElement('label');
+          label.className = `flex items-start gap-3.5 p-4 rounded-2xl border-2 cursor-pointer transition ${isSelected ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50/60'}`;
+          label.innerHTML = `<input type="checkbox" value="${optIdx}" ${isSelected ? 'checked' : ''} class="mt-1 w-4 h-4 rounded text-indigo-700 focus:ring-indigo-600" /><span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-bold shrink-0 ${isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-700'}">${letters[optIdx] || optIdx + 1}</span><span class="text-sm sm:text-base text-slate-800 leading-relaxed flex-1">${escapeHtml(optText)}</span>`;
+          label.querySelector('input').addEventListener('change', (e) => {
+            const set = new Set(examSession.answers[q.id] || []);
+            if (e.target.checked) set.add(optIdx); else set.delete(optIdx);
+            examSession.answers[q.id] = Array.from(set).sort((a, b) => a - b);
+            renderCurrentQuestion(); renderQuestionNavGrid();
+          });
+          optionsContainer.appendChild(label);
+        });
+      } else if (q.type === 'PGK_KATEGORI') {
+        const catLabels = q.categoryLabels || ['Benar', 'Salah'];
+        const tableDiv = document.createElement('div');
+        tableDiv.className = 'overflow-x-auto border border-slate-200 rounded-2xl';
+        const rowsHtml = q.statements.map((stmt, sIdx) => {
+          const selectedCat = currentAns[sIdx];
+          const buttonsHtml = catLabels.map((catText, cIdx) => {
+            const active = selectedCat === cIdx;
+            return `<button type="button" data-sidx="${sIdx}" data-cidx="${cIdx}" class="cat-choice-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-brand-700 text-white border-brand-700 shadow-2xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">${escapeHtml(catText)}</button>`;
+          }).join('');
+          return `<tr class="border-t border-slate-200 even:bg-slate-50/50"><td class="p-3.5 text-xs font-bold text-slate-500 align-top w-10">${sIdx + 1}.</td><td class="p-3.5 text-sm text-slate-800 leading-relaxed">${escapeHtml(stmt)}</td><td class="p-3.5 align-middle"><div class="flex flex-wrap gap-2 justify-start sm:justify-end">${buttonsHtml}</div></td></tr>`;
+        }).join('');
+        tableDiv.innerHTML = `<table class="min-w-full border-collapse"><thead class="bg-slate-100 text-xs font-bold text-slate-700"><tr><th class="p-3 text-left">No</th><th class="p-3 text-left">Pernyataan</th><th class="p-3 text-right">Pilihan Kategori</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+        tableDiv.querySelectorAll('.cat-choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sIdx = Number(btn.getAttribute('data-sidx'));
+            const cIdx = Number(btn.getAttribute('data-cidx'));
+            const arr = [...(examSession.answers[q.id] || new Array(q.statements.length).fill(null))];
+            arr[sIdx] = cIdx;
+            examSession.answers[q.id] = arr;
+            renderCurrentQuestion(); renderQuestionNavGrid();
+          });
+        });
+        optionsContainer.appendChild(tableDiv);
+      }
+
+      document.getElementById('btn-prev-question').disabled = idx === 0;
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.innerHTML = idx === total - 1 ? `<span>Selesai / Tinjau</span>` : `<span>Berikutnya →</span>`;
+    }
+
+    function renderQuestionNavGrid() {
+      const grid = document.getElementById('question-nav-grid');
+      grid.innerHTML = '';
+      let answeredCount = 0;
+      examSession.questions.forEach((q, idx) => {
+        const answered = isQuestionAnswered(q);
+        if (answered) answeredCount += 1;
+        const isDoubt = Boolean(examSession.doubts[q.id]);
+        const isCurrent = idx === examSession.currentIndex;
+        let styleClasses = 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+        if (isDoubt) styleClasses = 'bg-amber-400 text-slate-950 border-amber-500 font-extrabold';
+        else if (answered) styleClasses = 'bg-emerald-600 text-white border-emerald-700 font-bold';
+        const ringClass = isCurrent ? 'ring-2 ring-offset-1 ring-brand-700' : '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `h-10 rounded-xl border text-xs sm:text-sm transition flex items-center justify-center ${styleClasses} ${ringClass}`;
+        btn.textContent = idx + 1;
+        btn.addEventListener('click', () => { examSession.currentIndex = idx; renderCurrentQuestion(); renderQuestionNavGrid(); });
+        grid.appendChild(btn);
+      });
+      document.getElementById('answered-summary-text').textContent = `${answeredCount} / ${examSession.questions.length} Terjawab`;
+    }
+
+    function requestFinishExam() {
+      const unanswered = examSession.questions.filter((q) => !isQuestionAnswered(q)).length;
+      const doubtCount = Object.values(examSession.doubts).filter(Boolean).length;
+      const extraNote = (unanswered > 0 || doubtCount > 0) ? ` Masih terdapat ${unanswered} soal belum terjawab dan ${doubtCount} soal bertanda ragu-ragu.` : '';
+      openConfirmModal({
+        title: 'Kumpulkan Jawaban Ujian?',
+        message: `Apakah Anda yakin ingin mengakhiri dan mengumpulkan latihan TKA ${examSession.subject}?${extraNote}`,
+        okText: 'Ya, Kumpulkan',
+        onConfirm: () => submitExam()
+      });
+    }
+
+    function evaluateQuestion(q, userAns) {
+      if (q.type === 'PG' || q.type === 'PGK_MCMA') {
+        const expected = [...(q.correctAnswers || [])].sort((a, b) => a - b);
+        const actual = [...(Array.isArray(userAns) ? userAns : [])].sort((a, b) => a - b);
+        if (expected.length !== actual.length) return false;
+        return expected.every((val, i) => val === actual[i]);
+      }
+      if (q.type === 'PGK_KATEGORI') {
+        const expected = q.correctCategories || [];
+        const actual = Array.isArray(userAns) ? userAns : [];
+        if (expected.length !== actual.length || expected.length === 0) return false;
+        return expected.every((val, i) => actual[i] === val);
+      }
+      return false;
+    }
+
+    function formatUserAnswerReadable(q, userAns) {
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      if (q.type === 'PG' || q.type === 'PGK_MCMA') {
+        const arr = Array.isArray(userAns) ? userAns : [];
+        if (arr.length === 0) return 'Belum dijawab';
+        return arr.map((idx) => `${letters[idx] || idx + 1}. ${q.options[idx] || ''}`).join(' ; ');
+      }
+      if (q.type === 'PGK_KATEGORI') {
+        const labels = q.categoryLabels || ['Benar', 'Salah'];
+        const arr = Array.isArray(userAns) ? userAns : [];
+        if (arr.every((v) => v === null || v === undefined)) return 'Belum dijawab';
+        return q.statements.map((_, idx) => `Pernyataan ${idx + 1}: ${arr[idx] === null || arr[idx] === undefined ? 'Kosong' : labels[arr[idx]]}`).join(' | ');
+      }
+      return '-';
+    }
+
+    function formatCorrectAnswerReadable(q) {
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      if (q.type === 'PG' || q.type === 'PGK_MCMA') return (q.correctAnswers || []).map((idx) => `${letters[idx] || idx + 1}. ${q.options[idx] || ''}`).join(' ; ');
+      if (q.type === 'PGK_KATEGORI') {
+        const labels = q.categoryLabels || ['Benar', 'Salah'];
+        return q.statements.map((_, idx) => `Pernyataan ${idx + 1}: ${labels[(q.correctCategories || [])[idx]]}`).join(' | ');
+      }
+      return '-';
+    }
+
+    function submitExam() {
+      clearInterval(examSession.timerInterval);
+      const total = examSession.questions.length;
+      let correctCount = 0;
+      const items = examSession.questions.map((q, idx) => {
+        const userAns = examSession.answers[q.id];
+        const isCorrect = evaluateQuestion(q, userAns);
+        if (isCorrect) correctCount += 1;
+        return { number: idx + 1, question: q, userAns, isCorrect, userReadable: formatUserAnswerReadable(q, userAns), correctReadable: formatCorrectAnswerReadable(q) };
+      });
+      const wrongCount = total - correctCount;
+      const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const finishedAt = new Date().toLocaleString('id-ID');
+
+      lastResultSummary = {
+        school: 'UPTD SMPN 8 Pesawaran', year: '2027',
+        studentName: examSession.studentName, studentClass: examSession.studentClass, studentNumber: examSession.studentNumber,
+        subject: examSession.subject, score, correctCount, wrongCount, total, items, finishedAt
+      };
+
+      saveResultToLocalHistory({ finishedAt, studentName: examSession.studentName, studentClass: examSession.studentClass, studentNumber: examSession.studentNumber, subject: examSession.subject, correctCount, wrongCount, total, score });
+      renderResultPage(lastResultSummary);
+      switchView('result');
+      sendResultToGoogleSheets(lastResultSummary);
+    }
+
+    function renderResultPage(summary) {
+      document.getElementById('res-name').textContent = summary.studentName;
+      document.getElementById('res-class').textContent = `${summary.studentClass} • No. Absen ${summary.studentNumber}`;
+      document.getElementById('res-subject').textContent = summary.subject;
+      document.getElementById('res-score').textContent = summary.score;
+      document.getElementById('res-correct').textContent = summary.correctCount;
+      document.getElementById('res-wrong').textContent = summary.wrongCount;
+      document.getElementById('res-total').textContent = summary.total;
+
+      const listEl = document.getElementById('result-breakdown-list');
+      listEl.innerHTML = '';
+      summary.items.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl border p-5 sm:p-6 shadow-2xs print-break-avoid ${item.isCorrect ? 'border-emerald-200' : 'border-rose-200'}`;
+        const statusBadge = item.isCorrect ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Benar</span>` : `<span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Salah / Belum Tepat</span>`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2"><span class="font-extrabold text-slate-900">Soal No. ${item.number}</span><span class="text-xs text-slate-500">(${escapeHtml(item.question.topic || '')})</span></div>
+            ${statusBadge}
+          </div>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">${escapeHtml(item.question.stimulus || '')}</p>
+          <p class="text-sm sm:text-base font-bold text-slate-900 mt-2">${escapeHtml(item.question.prompt || '')}</p>
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><span class="block text-xs font-bold text-slate-500 mb-1">Jawaban Anda:</span><span class="font-semibold text-slate-900">${escapeHtml(item.userReadable)}</span></div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200"><span class="block text-xs font-bold text-emerald-800 mb-1">Kunci Jawaban:</span><span class="font-semibold text-emerald-950">${escapeHtml(item.correctReadable)}</span></div>
+          </div>
+          <div class="mt-3 p-3.5 rounded-xl bg-brand-50/60 border border-brand-100 text-xs sm:text-sm text-slate-700"><strong class="text-brand-900">Pembahasan:</strong> ${escapeHtml(item.question.explanation || '')}</div>`;
+        listEl.appendChild(card);
+      });
+    }
+
+    function downloadResultTxt() {
+      if (!lastResultSummary) return;
+      const s = lastResultSummary;
+      const lines = [
+        '============================================================',
+        'REKAP HASIL LATIHAN TKA SMP/MTs TAHUN 2027 (CBT / CBA)',
+        `Sekolah       : ${s.school}`,
+        '============================================================',
+        `Nama Siswa    : ${s.studentName}`,
+        `Kelas / Absen : ${s.studentClass} / No. ${s.studentNumber}`,
+        `Mata Pelajaran: ${s.subject}`,
+        `Waktu Selesai : ${s.finishedAt}`,
+        `Nilai Akhir   : ${s.score}`,
+        `Benar / Total : ${s.correctCount} / ${s.total} (Salah/Kosong: ${s.wrongCount})`,
+        '------------------------------------------------------------',
+        'RINCIAN BUTIR SOAL:'
+      ];
+      s.items.forEach((it) => {
+        lines.push(`No. ${it.number} [${it.isCorrect ? 'BENAR' : 'SALAH'}] - ${it.question.prompt}`);
+        lines.push(`   Jawaban Anda : ${it.userReadable}`);
+        lines.push(`   Kunci Jawaban: ${it.correctReadable}`);
+        lines.push(`   Pembahasan   : ${it.question.explanation}`);
+        lines.push('');
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Hasil_TKA_${s.subject.replace(/\s+/g, '_')}_${s.studentName.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'Siswa'}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Ringkasan hasil berhasil diunduh (.TXT).', 'success');
+    }
+
+    function openTeacherView() {
+      if (STUDENT_ONLY_MODE) return;
+      switchView('teacher');
+      const urlInput = document.getElementById('gsheet-webhook-url');
+      if (urlInput) urlInput.value = getGoogleScriptUrl();
+      renderLocalHistoryTable();
+      setTeacherTab(currentTeacherSubject);
+    }
+
+    function setTeacherTab(subject) {
+      currentTeacherSubject = subject;
+      const tabMat = document.getElementById('teacher-tab-mat');
+      const tabBin = document.getElementById('teacher-tab-bin');
+      if (!tabMat || !tabBin) return;
+      if (subject === 'Matematika') {
+        tabMat.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-800 shadow-2xs transition';
+        tabBin.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        tabBin.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-800 shadow-2xs transition';
+        tabMat.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+      renderTeacherQuestionList();
+    }
+
+    function renderTeacherQuestionList() {
+      const listEl = document.getElementById('teacher-question-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      const filtered = questionBank.filter((q) => q.subject === currentTeacherSubject);
+      if (filtered.length === 0) { listEl.innerHTML = `<div class="p-8 text-center rounded-2xl border border-dashed border-slate-300 text-sm text-slate-500">Belum ada butir soal.</div>`; return; }
+      filtered.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white transition flex flex-col sm:flex-row sm:items-start justify-between gap-4';
+        card.innerHTML = `
+          <div class="space-y-1.5 flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-900 text-white text-xs font-bold">#${idx + 1} • ${escapeHtml(q.id)}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-semibold">${escapeHtml(q.type)}</span>
+              <span class="text-xs text-slate-500 font-medium">${escapeHtml(q.topic || '')}</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900 pt-1">${escapeHtml(q.prompt)}</p>
+            <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(q.stimulus)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" class="btn-edit-q px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition">Edit</button>
+            <button type="button" class="btn-delete-q px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 transition">Hapus</button>
+          </div>`;
+        card.querySelector('.btn-edit-q').addEventListener('click', () => openQuestionEditor(q.id));
+        card.querySelector('.btn-delete-q').addEventListener('click', () => confirmDeleteQuestion(q.id));
+        listEl.appendChild(card);
+      });
+    }
+
+    function syncEditorTypeSections() {
+      const typeVal = document.getElementById('edit-type').value;
+      const mcSec = document.getElementById('editor-mc-section');
+      const catSec = document.getElementById('editor-cat-section');
+      if (typeVal === 'PGK_KATEGORI') { mcSec.classList.add('hidden'); catSec.classList.remove('hidden'); syncCategoryDropdownOptions(); }
+      else { mcSec.classList.remove('hidden'); catSec.classList.add('hidden'); }
+    }
+
+    function syncCategoryDropdownOptions() {
+      const pair = document.getElementById('cat-label-pair').value.split('|');
+      [0, 1, 2].forEach((i) => {
+        const sel = document.getElementById(`cat-ans-${i}`);
+        const prevVal = sel.value;
+        sel.innerHTML = `<option value="0">${escapeHtml(pair[0] || 'Benar')}</option><option value="1">${escapeHtml(pair[1] || 'Salah')}</option>`;
+        if (prevVal === '0' || prevVal === '1') sel.value = prevVal;
+      });
+    }
+
+    function openQuestionEditor(questionId = null) {
+      const card = document.getElementById('teacher-editor-card');
+      document.getElementById('question-editor-form').reset();
+      card.classList.remove('hidden');
+      if (!questionId) {
+        document.getElementById('editor-form-title').textContent = 'Tambah Butir Soal Baru';
+        document.getElementById('edit-question-id').value = '';
+        document.getElementById('edit-subject').value = currentTeacherSubject;
+        document.getElementById('edit-type').value = 'PG';
+        document.getElementById('cat-label-pair').value = 'Benar|Salah';
+        syncEditorTypeSections();
+        return;
+      }
+      const q = questionBank.find((item) => item.id === questionId);
+      if (!q) return;
+      document.getElementById('editor-form-title').textContent = `Edit Butir Soal (${q.id})`;
+      document.getElementById('edit-question-id').value = q.id;
+      document.getElementById('edit-subject').value = q.subject;
+      document.getElementById('edit-type').value = q.type;
+      document.getElementById('edit-topic').value = q.topic || '';
+      document.getElementById('edit-stimulus').value = q.stimulus || '';
+      document.getElementById('edit-prompt').value = q.prompt || '';
+      document.getElementById('edit-explanation').value = q.explanation || '';
+      if (q.type === 'PGK_KATEGORI') {
+        const labels = q.categoryLabels || ['Benar', 'Salah'];
+        document.getElementById('cat-label-pair').value = `${labels[0]}|${labels[1]}`;
+        syncEditorTypeSections();
+        [0, 1, 2].forEach((i) => {
+          document.getElementById(`cat-stmt-${i}`).value = (q.statements && q.statements[i]) || '';
+          document.getElementById(`cat-ans-${i}`).value = String((q.correctCategories && q.correctCategories[i]) ?? 0);
+        });
+      } else {
+        syncEditorTypeSections();
+        [0, 1, 2, 3].forEach((i) => {
+          document.getElementById(`mc-opt-${i}`).value = (q.options && q.options[i]) || '';
+          document.getElementById(`mc-correct-${i}`).checked = Array.isArray(q.correctAnswers) && q.correctAnswers.includes(i);
+        });
+      }
+    }
+
+    function handleSaveQuestionForm(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('edit-question-id').value;
+      const subject = document.getElementById('edit-subject').value;
+      const type = document.getElementById('edit-type').value;
+      const topic = document.getElementById('edit-topic').value.trim();
+      const stimulus = document.getElementById('edit-stimulus').value.trim();
+      const prompt = document.getElementById('edit-prompt').value.trim();
+      const explanation = document.getElementById('edit-explanation').value.trim();
+      const prefix = 'BIN';
+      const newId = existingId || `${prefix}-${Date.now().toString().slice(-5)}`;
+      const existingItem = existingId ? questionBank.find((item) => item.id === existingId) : null;
+      let newQuestion = { id: newId, subject, type, topic, stimulus, table: existingItem ? existingItem.table || null : null, prompt, explanation };
+
+      if (type === 'PGK_KATEGORI') {
+        const pair = document.getElementById('cat-label-pair').value.split('|');
+        const statements = []; const correctCategories = [];
+        [0, 1, 2].forEach((i) => {
+          const st = document.getElementById(`cat-stmt-${i}`).value.trim();
+          if (st) { statements.push(st); correctCategories.push(Number(document.getElementById(`cat-ans-${i}`).value)); }
+        });
+        if (statements.length === 0) { showToast('Isi minimal satu pernyataan.', 'error'); return; }
+        newQuestion.categoryLabels = [pair[0] || 'Benar', pair[1] || 'Salah'];
+        newQuestion.statements = statements;
+        newQuestion.correctCategories = correctCategories;
+      } else {
+        const options = []; const correctAnswers = [];
+        [0, 1, 2, 3].forEach((i) => {
+          options.push(document.getElementById(`mc-opt-${i}`).value.trim() || `Pilihan ${i + 1}`);
+          if (document.getElementById(`mc-correct-${i}`).checked) correctAnswers.push(i);
+        });
+        if (correctAnswers.length === 0) { showToast('Centang minimal satu kunci jawaban.', 'error'); return; }
+        newQuestion.correctAnswers = (type === 'PG' && correctAnswers.length > 1) ? [correctAnswers[0]] : correctAnswers;
+        newQuestion.options = options;
+      }
+
+      if (existingId) {
+        const idx = questionBank.findIndex((item) => item.id === existingId);
+        if (idx !== -1) questionBank[idx] = newQuestion;
+        showToast(`Butir soal ${newId} diperbarui.`, 'success');
+      } else {
+        questionBank.push(newQuestion);
+        showToast(`Butir soal baru ${newId} ditambahkan.`, 'success');
+      }
+      saveQuestionBank();
+      currentTeacherSubject = subject;
+      document.getElementById('teacher-editor-card').classList.add('hidden');
+      setTeacherTab(currentTeacherSubject);
+    }
+
+    function confirmDeleteQuestion(questionId) {
+      openConfirmModal({
+        title: 'Hapus Butir Soal?',
+        message: `Yakin menghapus butir soal ${questionId}?`,
+        okText: 'Ya, Hapus',
+        onConfirm: () => {
+          questionBank = questionBank.filter((q) => q.id !== questionId);
+          saveQuestionBank();
+          renderTeacherQuestionList();
+          showToast(`Butir soal ${questionId} dihapus.`, 'info');
+        }
+      });
+    }
+
+    function confirmResetQuestionBank() {
+      openConfirmModal({
+        title: 'Reset Bank Soal?',
+        message: 'Kembalikan seluruh soal ke 25 soal Bahasa Indonesia bawaan?',
+        okText: 'Ya, Reset',
+        onConfirm: () => {
+          questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTION_BANK));
+          saveQuestionBank();
+          renderTeacherQuestionList();
+          showToast('Bank soal berhasil direset.', 'success');
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function initApp() {
+      loadQuestionBank();
+      updateGoogleSheetIndicator();
+
+      document.querySelectorAll('.mapel-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.mapel-card').forEach((c) => { c.classList.remove('border-brand-600', 'bg-brand-50/60'); c.classList.add('border-slate-200', 'bg-white'); });
+          card.classList.remove('border-slate-200', 'bg-white'); card.classList.add('border-brand-600', 'bg-brand-50/60');
+        });
+      });
+
+      document.getElementById('exam-start-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const studentName = document.getElementById('student-name').value.trim();
+        const studentClass = document.getElementById('student-class').value;
+        const studentNumber = document.getElementById('student-number').value.trim();
+        const subject = document.getElementById('locked-subject') ? document.getElementById('locked-subject').value : 'Bahasa Indonesia';
+        const durationMinutes = document.getElementById('exam-duration').value;
+        if (!studentName || !studentClass || !studentNumber) { showToast('Mohon lengkapi nama, kelas, dan nomor absen.', 'error'); return; }
+        startExamSession({ studentName, studentClass, studentNumber, subject, durationMinutes });
+      });
+
+      document.getElementById('btn-prev-question').addEventListener('click', () => { if (examSession.currentIndex > 0) { examSession.currentIndex -= 1; renderCurrentQuestion(); renderQuestionNavGrid(); } });
+      document.getElementById('btn-next-question').addEventListener('click', () => { if (examSession.currentIndex < examSession.questions.length - 1) { examSession.currentIndex += 1; renderCurrentQuestion(); renderQuestionNavGrid(); } else { requestFinishExam(); } });
+      document.getElementById('btn-clear-answer').addEventListener('click', () => {
+        const q = examSession.questions[examSession.currentIndex];
+        if (!q) return;
+        examSession.answers[q.id] = q.type === 'PGK_KATEGORI' ? new Array(q.statements.length).fill(null) : [];
+        renderCurrentQuestion(); renderQuestionNavGrid();
+      });
+      document.getElementById('btn-toggle-doubt').addEventListener('click', () => {
+        const q = examSession.questions[examSession.currentIndex];
+        if (!q) return;
+        examSession.doubts[q.id] = !examSession.doubts[q.id];
+        renderCurrentQuestion(); renderQuestionNavGrid();
+      });
+
+      document.getElementById('btn-finish-exam-top').addEventListener('click', requestFinishExam);
+      document.getElementById('btn-finish-exam-side').addEventListener('click', requestFinishExam);
+      document.getElementById('btn-print-result').addEventListener('click', () => window.print());
+      document.getElementById('btn-download-txt').addEventListener('click', downloadResultTxt);
+      document.getElementById('btn-back-lobby').addEventListener('click', () => switchView('lobby'));
+      document.getElementById('btn-retry-gsheet').addEventListener('click', () => { if (lastResultSummary) sendResultToGoogleSheets(lastResultSummary); });
+
+      if (!STUDENT_ONLY_MODE) {
+        const btnOpenTeacher = document.getElementById('btn-open-teacher');
+        if (btnOpenTeacher) btnOpenTeacher.addEventListener('click', requestTeacherAccess);
+
+        const pinModal = document.getElementById('pin-modal');
+        const pinCancel = document.getElementById('pin-cancel-btn');
+        const pinForm = document.getElementById('pin-verify-form');
+        if (pinCancel && pinModal) {
+          pinCancel.addEventListener('click', () => { pinModal.classList.add('hidden'); pinModal.classList.remove('flex'); });
+        }
+        if (pinForm) {
+          pinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('pin-input-field').value.trim();
+            if (val === getTeacherPin()) {
+              pinModal.classList.add('hidden');
+              pinModal.classList.remove('flex');
+              openTeacherView();
+            } else {
+              document.getElementById('pin-error-msg').classList.remove('hidden');
+              document.getElementById('pin-input-field').select();
+            }
+          });
+        }
+
+        const pinChangeForm = document.getElementById('pin-change-form');
+        if (pinChangeForm) {
+          pinChangeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const np = document.getElementById('new-pin-input').value.trim();
+            if (!/^[0-9]{4,12}$/.test(np)) {
+              showToast('PIN harus berupa 4 sampai 12 digit angka.', 'error');
+              return;
+            }
+            localStorage.setItem(STORAGE_KEY_TEACHER_PIN, np);
+            document.getElementById('new-pin-input').value = '';
+            showToast('PIN Mode Guru berhasil diperbarui.', 'success');
+          });
+        }
+
+        document.getElementById('gsheet-config-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const urlVal = document.getElementById('gsheet-webhook-url').value.trim();
+          localStorage.setItem(STORAGE_KEY_GSHEET_URL, urlVal);
+          updateGoogleSheetIndicator();
+          showToast(urlVal ? 'URL Google Sheets berhasil disimpan.' : 'URL Google Sheets dikosongkan.', 'success');
+        });
+
+        document.getElementById('btn-test-gsheet').addEventListener('click', () => {
+          const urlVal = document.getElementById('gsheet-webhook-url').value.trim();
+          if (!urlVal) { showToast('Masukkan URL Google Apps Script (/exec) terlebih dahulu.', 'error'); return; }
+          localStorage.setItem(STORAGE_KEY_GSHEET_URL, urlVal);
+          updateGoogleSheetIndicator();
+          sendResultToGoogleSheets({
+            finishedAt: new Date().toLocaleString('id-ID'),
+            studentName: 'TES KONEKSI GURU', studentClass: 'IX A', studentNumber: '0',
+            subject: 'Uji Coba Sistem', correctCount: 25, wrongCount: 0, total: 25, score: 100
+          });
+        });
+
+        document.getElementById('btn-export-student-html').addEventListener('click', () => buildExportedHtml({ studentOnly: true }));
+        document.getElementById('btn-export-teacher-html').addEventListener('click', () => buildExportedHtml({ studentOnly: false }));
+        document.getElementById('btn-export-history-csv').addEventListener('click', exportLocalHistoryToCsv);
+        document.getElementById('btn-clear-local-history').addEventListener('click', () => {
+          openConfirmModal({
+            title: 'Hapus Log Cadangan Lokal?',
+            message: 'Seluruh riwayat nilai cadangan di peramban ini akan dihapus.',
+            okText: 'Ya, Hapus Log',
+            onConfirm: () => { localStorage.removeItem(STORAGE_KEY_LOCAL_RESULTS); renderLocalHistoryTable(); showToast('Log cadangan lokal dihapus.', 'info'); }
+          });
+        });
+
+        document.getElementById('btn-close-teacher').addEventListener('click', () => switchView('lobby'));
+        document.getElementById('teacher-tab-mat').addEventListener('click', () => setTeacherTab('Matematika'));
+        document.getElementById('teacher-tab-bin').addEventListener('click', () => setTeacherTab('Bahasa Indonesia'));
+        document.getElementById('btn-new-question').addEventListener('click', () => openQuestionEditor(null));
+        document.getElementById('btn-cancel-edit').addEventListener('click', () => document.getElementById('teacher-editor-card').classList.add('hidden'));
+        document.getElementById('btn-cancel-form').addEventListener('click', () => document.getElementById('teacher-editor-card').classList.add('hidden'));
+        document.getElementById('edit-type').addEventListener('change', syncEditorTypeSections);
+        document.getElementById('cat-label-pair').addEventListener('change', syncCategoryDropdownOptions);
+        document.getElementById('question-editor-form').addEventListener('submit', handleSaveQuestionForm);
+        document.getElementById('btn-reset-bank').addEventListener('click', confirmResetQuestionBank);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
