@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latihan TKA Bahasa Indonesia SMP/MTs 2027 (CBA/CBT) - UPTD SMPN 8 Pesawaran</title>
+  <title>Latihan TKA Matematika SMP/MTs 2027 (CBA/CBT) - UPTD SMPN 8 Pesawaran</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -95,7 +95,7 @@
             <span class="text-xs font-semibold uppercase tracking-wider bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-md border border-amber-300/30">CBA / CBT TKA 2027</span>
             <span class="text-xs text-blue-200 truncate">UPTD SMPN 8 Pesawaran</span>
           </div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Latihan TKA Bahasa Indonesia SMP/MTs</h1>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Latihan TKA Matematika SMP/MTs</h1>
         </div>
       </div>
 
@@ -133,7 +133,7 @@
               </span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Data Peserta Latihan TKA</h2>
-            <p class="text-sm text-slate-500 mt-1">Lengkapi identitas untuk memulai simulasi CBT/CBA mata pelajaran <strong>Bahasa Indonesia</strong>. Nilai otomatis direkap saat ujian selesai.</p>
+            <p class="text-sm text-slate-500 mt-1">Lengkapi identitas untuk memulai simulasi CBT/CBA mata pelajaran <strong>Matematika</strong>. Nilai otomatis direkap saat ujian selesai.</p>
           </div>
 
           <form id="exam-start-form" class="space-y-5">
@@ -167,12 +167,12 @@
               <label class="block text-sm font-semibold text-slate-700 mb-1.5">Mata Pelajaran TKA</label>
               <div class="flex items-center justify-between p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/70">
                 <div>
-                  <span class="font-bold text-slate-900 text-base">Bahasa Indonesia</span>
-                  <p class="text-xs text-slate-600 mt-0.5">Paket khusus Bahasa Indonesia • UPTD SMPN 8 Pesawaran</p>
+                  <span class="font-bold text-slate-900 text-base">Matematika</span>
+                  <p class="text-xs text-slate-600 mt-0.5">Paket khusus Matematika • UPTD SMPN 8 Pesawaran</p>
                 </div>
                 <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-700 text-white">25 Soal</span>
               </div>
-              <input type="hidden" id="locked-subject" value="Bahasa Indonesia" />
+              <input type="hidden" id="locked-subject" value="Matematika" />
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
@@ -644,556 +644,544 @@
 
     const DEFAULT_QUESTION_BANK = [
   {
-    "id": "BIN-01",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-01",
+    "subject": "Matematika",
     "type": "PG",
-    "topic": "Gagasan Utama Teks Informasi",
-    "stimulus": "Kebiasaan memilah sampah dari rumah membantu mengurangi beban tempat pembuangan akhir (TPA). Sampah organik seperti sisa sayuran dan daun kering dapat diolah menjadi kompos, sedangkan sampah anorganik bersih seperti botol plastik dan kertas dapat disalurkan ke bank sampah untuk didaur ulang.",
+    "topic": "Bilangan Bulat & Suhu",
+    "stimulus": "Sebuah ruang pendingin laboratorium menyimpan sampel pada suhu awal -6°C. Pada pukul 10.00 WIB suhu ruang dinaikkan 4°C, kemudian pada pukul 14.00 WIB diturunkan 9°C.",
     "table": null,
-    "prompt": "Apa gagasan utama paragraf tersebut?",
+    "prompt": "Berapakah suhu ruang pendingin tersebut setelah pukul 14.00 WIB?",
     "options": [
-      "Cara mengolah sisa sayuran menjadi pupuk kompos.",
-      "Manfaat memilah sampah dari rumah dalam mengurangi beban TPA.",
-      "Peran bank sampah dalam menampung botol plastik bekas.",
-      "Permasalahan penumpukan sampah di tempat pembuangan akhir."
+      "-11°C",
+      "-7°C",
+      "1°C",
+      "11°C"
     ],
     "correctAnswers": [
-      1
+      0
     ],
-    "explanation": "Kalimat pertama menjadi inti paragraf tentang manfaat memilah sampah dari rumah dalam mengurangi beban TPA."
+    "explanation": "Operasi hitung berurutan: -6 + 4 = -2°C, lalu -2 - 9 = -11°C."
   },
   {
-    "id": "BIN-02",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-02",
+    "subject": "Matematika",
     "type": "PGK_MCMA",
-    "topic": "Informasi Tersurat & Inferensi Bacaan",
-    "stimulus": "Membaca buku cetak sebelum tidur sering dikaitkan dengan kualitas istirahat yang lebih baik dibandingkan menatap layar gawai. Cahaya biru dari layar gawai dapat menghambat produksi melatonin, hormon yang membantu tubuh merasa mengantuk.",
+    "topic": "Persentase & Aritmetika Sosial",
+    "stimulus": "Koperasi UPTD SMPN 8 Pesawaran menjual buku tulis seharga Rp25.000 per buku dengan potongan harga 20%. Raka membeli 4 buku tulis dan membayar menggunakan selembar uang Rp100.000.",
     "table": null,
-    "prompt": "Pilihlah semua informasi yang sesuai dengan teks bacaan di atas!",
+    "prompt": "Pilihlah semua pernyataan yang benar berdasarkan situasi pembelian tersebut!",
     "options": [
-      "Cahaya biru pada layar gawai dapat menghambat produksi melatonin.",
-      "Melatonin berperan membantu tubuh merasakan kantuk.",
-      "Membaca buku cetak pasti menyembuhkan semua gangguan tidur.",
-      "Teks membandingkan kebiasaan sebelum tidur antara membaca buku cetak dan menatap layar gawai."
+      "Harga satu buku setelah diskon 20% adalah Rp20.000.",
+      "Total pembayaran untuk 4 buku tulis adalah Rp80.000.",
+      "Uang kembalian yang diterima Raka adalah Rp15.000.",
+      "Total diskon untuk 4 buku tulis adalah Rp20.000."
     ],
     "correctAnswers": [
       0,
       1,
       3
     ],
-    "explanation": "Pernyataan 1, 2, dan 4 sesuai dengan isi bacaan."
+    "explanation": "Diskon per buku = 20% × Rp25.000 = Rp5.000, harga per buku Rp20.000. Untuk 4 buku: total bayar Rp80.000, total diskon Rp20.000, dan kembalian Rp20.000."
   },
   {
-    "id": "BIN-03",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-03",
+    "subject": "Matematika",
     "type": "PG",
-    "topic": "Makna Kata dalam Konteks Kalimat",
-    "stimulus": "Pemerintah daerah bersama komite sekolah mengajak warga untuk berpartisipasi aktif dalam kegiatan penanaman pohon di sekitar bantaran sungai.",
+    "topic": "Persamaan Linear Satu Variabel",
+    "stimulus": "Biaya sewa sepeda listrik di area wisata terdiri atas biaya awal Rp5.000 ditambah tarif Rp1.500 setiap menit pemakaian.",
     "table": null,
-    "prompt": "Makna kata berpartisipasi pada kalimat tersebut yang paling tepat adalah...",
+    "prompt": "Jika seorang pengunjung membayar total Rp23.000, berapa lama sepeda listrik tersebut digunakan?",
     "options": [
-      "mengawasi",
-      "berperan serta",
-      "mendanai",
-      "menertibkan"
+      "10 menit",
+      "12 menit",
+      "15 menit",
+      "18 menit"
     ],
     "correctAnswers": [
       1
     ],
-    "explanation": "Berpartisipasi berarti ikut berperan atau turut serta."
+    "explanation": "5.000 + 1.500t = 23.000 → 1.500t = 18.000 → t = 12 menit."
   },
   {
-    "id": "BIN-04",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-04",
+    "subject": "Matematika",
     "type": "PGK_KATEGORI",
-    "topic": "Unsur Intrinsik & Amanat Teks Naratif",
-    "stimulus": "Setiap sore Raka menyempatkan diri merapikan meja belajar dan menyiapkan buku pelajaran untuk keesokan hari. Meskipun terkadang lelah setelah berlatih futsal, ia tetap membiasakan langkah kecil tersebut agar paginya berjalan tenang dan tidak terburu-buru.",
+    "topic": "Geometri — Keliling & Luas Persegi Panjang",
+    "stimulus": "Sebuah kebun sekolah berbentuk persegi panjang berukuran panjang 24 m dan lebar 16 m. Di sekeliling bagian dalam kebun dibuat jalur setapak selebar 2 m.",
     "table": null,
-    "prompt": "Tentukan ketepatan penilaian berikut berdasarkan kutipan cerita!",
-    "categoryLabels": [
-      "Benar",
-      "Salah"
-    ],
-    "statements": [
-      "Tokoh Raka digambarkan memiliki sikap disiplin dan teratur.",
-      "Raka menyiapkan perlengkapan sekolah hanya saat hari libur.",
-      "Kebiasaan sore Raka bertujuan membantu kelancaran aktivitas pada pagi hari."
-    ],
-    "correctCategories": [
-      0,
-      1,
-      0
-    ],
-    "explanation": "Raka melakukannya setiap sore, bukan hanya saat hari libur."
-  },
-  {
-    "id": "BIN-05",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Ketepatan Penggunaan Tanda Baca",
-    "stimulus": "Dalam kegiatan gelar karya siswa, stan kelas IX menampilkan anyaman bambu, lukisan cat air, kerajinan tanah liat, dan minuman jahe hangat.",
-    "table": null,
-    "prompt": "Penggunaan tanda koma pada kalimat tersebut tepat karena...",
-    "options": [
-      "memisahkan anak kalimat yang mendahului induk kalimat",
-      "memisahkan unsur-unsur dalam suatu pemerincian",
-      "mengapit keterangan tambahan di tengah kalimat",
-      "dipakai sebelum kata penghubung antarkalimat"
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Tanda koma memisahkan unsur-unsur pemerincian lebih dari dua unsur."
-  },
-  {
-    "id": "BIN-06",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Membaca Tabel / Data Informasi",
-    "stimulus": "Perhatikan rekapitulasi jumlah pengunjung perpustakaan sekolah selama empat hari berikut.",
-    "table": {
-      "headers": [
-        "Hari",
-        "Senin",
-        "Selasa",
-        "Rabu",
-        "Kamis"
-      ],
-      "rows": [
-        [
-          "Jumlah Pengunjung",
-          "42",
-          "58",
-          "51",
-          "69"
-        ]
-      ]
-    },
-    "prompt": "Berdasarkan tabel tersebut, simpulan yang paling tepat adalah...",
-    "options": [
-      "Jumlah pengunjung terendah terjadi pada hari Kamis.",
-      "Jumlah pengunjung pada hari Selasa lebih sedikit daripada hari Senin.",
-      "Kenaikan pengunjung tertinggi terjadi antara hari Rabu ke Kamis.",
-      "Setiap hari jumlah pengunjung selalu menurun."
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Rabu (51) ke Kamis (69) naik 18 pengunjung, kenaikan tertinggi."
-  },
-  {
-    "id": "BIN-07",
-    "subject": "Bahasa Indonesia",
-    "type": "PGK_MCMA",
-    "topic": "Ciri Kalimat Efektif & Kata Baku",
-    "stimulus": "Perhatikan kalimat berikut: \"Para siswa-siswi diimbau untuk segera mengunggah tugas proyek ke portal pembelajaran sebelum batas waktu berakhir.\"",
-    "table": null,
-    "prompt": "Pilihlah semua perbaikan yang membuat kalimat tersebut lebih efektif dan tepat secara ejaan!",
-    "options": [
-      "Menghilangkan salah satu kata jamak (\"Para\" atau \"siswa-siswi\") agar tidak pleonasme.",
-      "Mempertahankan bentuk baku \"mengunggah\" sesuai KBBI.",
-      "Mengubah kata \"mengunggah\" menjadi \"mengupload\" agar lebih ringkas.",
-      "Menghapus seluruh tanda baca titik di akhir kalimat."
-    ],
-    "correctAnswers": [
-      0,
-      1
-    ],
-    "explanation": "Hindari pemborosan jamak ganda dan gunakan kata baku \"mengunggah\"."
-  },
-  {
-    "id": "BIN-08",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Menentukan Tujuan Teks Eksposisi",
-    "stimulus": "Sarapan bergizi seimbang yang mengandung karbohidrat kompleks, protein, serat, dan air putih membantu menjaga konsentrasi belajar siswa di sekolah. Siswa yang terbiasa sarapan cenderung lebih sigap mengikuti pelajaran jam pertama.",
-    "table": null,
-    "prompt": "Tujuan penulisan kutipan teks tersebut adalah...",
-    "options": [
-      "menghibur pembaca dengan kisah pengalaman sarapan pagi",
-      "memaparkan pentingnya sarapan bergizi bagi konsentrasi belajar siswa",
-      "memerintahkan penjual makanan untuk menurunkan harga sarapan",
-      "menceritakan kronologi pembuatan menu sarapan di rumah"
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Teks eksposisi memaparkan manfaat sarapan bergizi bagi konsentrasi siswa."
-  },
-  {
-    "id": "BIN-09",
-    "subject": "Bahasa Indonesia",
-    "type": "PGK_KATEGORI",
-    "topic": "Fakta dan Opini dalam Teks",
-    "stimulus": "(1) Air mendidih pada suhu 100°C pada tekanan udara standar 1 atm.\n(2) Kegiatan kunjungan edukasi ke museum adalah program paling seru di sekolah.\n(3) Perpustakaan UPTD SMPN 8 Pesawaran memiliki rak buku fiksi dan nonfiksi.",
-    "table": null,
-    "prompt": "Klasifikasikan setiap kalimat berikut ke dalam kategori Fakta atau Opini!",
-    "categoryLabels": [
-      "Fakta",
-      "Opini"
-    ],
-    "statements": [
-      "Kalimat (1): Air mendidih pada suhu 100°C pada tekanan udara standar 1 atm.",
-      "Kalimat (2): Kegiatan kunjungan edukasi ke museum adalah program paling seru di sekolah.",
-      "Kalimat (3): Perpustakaan UPTD SMPN 8 Pesawaran memiliki rak buku fiksi dan nonfiksi."
-    ],
-    "correctCategories": [
-      0,
-      1,
-      0
-    ],
-    "explanation": "Kalimat (1) dan (3) objektif (Fakta), kalimat (2) subjektif (Opini)."
-  },
-  {
-    "id": "BIN-10",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Menyimpulkan Pesan / Amanat",
-    "stimulus": "Dalam sebuah diskusi kelompok, Nisa mendengarkan pendapat setiap anggota dengan saksama sebelum menyampaikan usulannya. Ia juga menghargai perbedaan ide agar keputusan kelompok dapat diterima semua pihak.",
-    "table": null,
-    "prompt": "Sikap positif yang dapat diteladani dari tokoh Nisa adalah...",
-    "options": [
-      "memaksakan pendapat pribadi agar selalu menang",
-      "menyela pembicaraan orang lain saat berdiskusi",
-      "mendengarkan secara aktif dan menghargai perbedaan pendapat",
-      "menyerahkan seluruh tugas kelompok kepada ketua kelas"
-    ],
-    "correctAnswers": [
-      2
-    ],
-    "explanation": "Nisa mencontohkan sikap menghargai pendapat dalam diskusi."
-  },
-  {
-    "id": "BIN-11",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Menentukan Kalimat Utama & Penjelas",
-    "stimulus": "Tanaman obat keluarga (TOGA) mudah ditanam di pekarangan sempit. Jahe, kunyit, dan temulawak dapat tumbuh baik di pot maupun polybag. Selain memperindah halaman, tanaman tersebut bermanfaat untuk meracik minuman herbal tradisional.",
-    "table": null,
-    "prompt": "Kalimat utama paragraf tersebut terdapat pada...",
-    "options": [
-      "kalimat pertama",
-      "kalimat kedua",
-      "kalimat ketiga",
-      "tidak memiliki kalimat utama"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Paragraf deduktif dengan kalimat utama di awal paragraf."
-  },
-  {
-    "id": "BIN-12",
-    "subject": "Bahasa Indonesia",
-    "type": "PGK_MCMA",
-    "topic": "Mengevaluasi Isi Teks Prosedur",
-    "stimulus": "Petunjuk mencuci tangan yang baik: (1) Basahi tangan dengan air bersih mengalir. (2) Tuangkan sabun secukupnya lalu gosok telapak, punggung tangan, dan sela jari minimal 20 detik. (3) Bilas hingga bersih dan keringkan dengan kain bersih atau tisu.",
-    "table": null,
-    "prompt": "Pilihlah semua langkah atau ketentuan yang tercantum dalam petunjuk tersebut!",
-    "options": [
-      "Menggunakan air bersih yang mengalir saat membasahi tangan.",
-      "Menggosok bagian tangan termasuk sela jari minimal selama 20 detik.",
-      "Mengeringkan tangan menggunakan kain bersih atau tisu setelah dibilas.",
-      "Merendam tangan di air diam selama satu jam tanpa sabun."
-    ],
-    "correctAnswers": [
-      0,
-      1,
-      2
-    ],
-    "explanation": "Tiga langkah pertama sesuai dengan prosedur pada stimulus."
-  },
-  {
-    "id": "BIN-13",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Majas / Gaya Bahasa dalam Teks Sastra",
-    "stimulus": "Angin pagi berbisik lembut menyapa dedaunan jambu di halaman belakang sekolah, seolah mengajak memulai hari dengan semangat baru.",
-    "table": null,
-    "prompt": "Majas yang menonjol pada kalimat tersebut adalah...",
-    "options": [
-      "personifikasi",
-      "hiperbola",
-      "metafora",
-      "litotes"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Benda mati (angin) diberi sifat insani seperti berbisik dan menyapa (personifikasi)."
-  },
-  {
-    "id": "BIN-14",
-    "subject": "Bahasa Indonesia",
-    "type": "PGK_KATEGORI",
-    "topic": "Menilai Kejelasan Informasi dalam Pengumuman",
-    "stimulus": "PENGUMUMAN: Kegiatan literasi bersama di perpustakaan sekolah dilaksanakan pada Jumat, 27 November 2026 pukul 07.30 WIB. Peserta diharapkan membawa buku bacaan masing-masing dan hadir 10 menit sebelum acara dimulai.",
-    "table": null,
-    "prompt": "Tentukan ketepatan informasi berikut berdasarkan pengumuman di atas!",
-    "categoryLabels": [
-      "Benar",
-      "Salah"
-    ],
-    "statements": [
-      "Kegiatan literasi dijadwalkan pada hari Jumat pukul 07.30 WIB.",
-      "Peserta diimbau hadir sekitar pukul 07.20 WIB (10 menit sebelum mulai).",
-      "Peserta dilarang membawa buku bacaan sendiri dari rumah."
-    ],
-    "correctCategories": [
-      0,
-      0,
-      1
-    ],
-    "explanation": "Peserta justru diharapkan membawa buku bacaan masing-masing."
-  },
-  {
-    "id": "BIN-15",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Hubungan Antarkalimat (Sebab-Akibat)",
-    "stimulus": "Curah hujan tinggi mengguyur wilayah hulu selama dua hari berturut-turut. ... , debit air sungai meningkat dan beberapa ruas jalan rendah tergenang.",
-    "table": null,
-    "prompt": "Kata penghubung antarkalimat yang paling tepat untuk melengkapi bagian rumpang adalah...",
-    "options": [
-      "Sebaliknya",
-      "Akibatnya",
-      "Namun",
-      "Sementara itu"
-    ],
-    "correctAnswers": [
-      1
-    ],
-    "explanation": "Menunjukkan hubungan sebab-akibat sehingga konjungsi \"Akibatnya\" paling tepat."
-  },
-  {
-    "id": "BIN-16",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Menyimpulkan Isi Teks Biografi Singkat",
-    "stimulus": "Sejak kecil, Laila gemar mencatat pengamatan alam di buku harian. Ketekunannya menulis laporan ilmiah membawanya meraih juara karya tulis remaja tingkat kabupaten dan menginspirasi teman-temannya untuk giat meneliti lingkungan sekitar.",
-    "table": null,
-    "prompt": "Simpulan yang tepat dari kutipan biografi singkat tersebut adalah...",
-    "options": [
-      "Kebiasaan menulis sejak kecil dapat menumbuhkan prestasi dan menginspirasi orang lain.",
-      "Lomba karya tulis hanya dapat diikuti oleh siswa yang tinggal di kota besar.",
-      "Mencatat pengamatan alam tidak berpengaruh terhadap keterampilan menulis.",
-      "Laila berhenti menulis setelah memenangi lomba tingkat kabupaten."
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Ketekunan menulis menghasilkan prestasi dan menginspirasi sesama."
-  },
-  {
-    "id": "BIN-17",
-    "subject": "Bahasa Indonesia",
-    "type": "PGK_MCMA",
-    "topic": "Penulisan Huruf Kapital & Kata Depan",
-    "stimulus": "Perhatikan kalimat berikut: \"Pada hari Senin pagi, kepala sekolah dan guru pembina upacara menyampaikan amanat di lapangan upacara.\"",
-    "table": null,
-    "prompt": "Pilihlah semua pernyataan yang tepat terkait kaidah ejaan pada kalimat tersebut!",
-    "options": [
-      "Nama hari \"Senin\" diawali dengan huruf kapital.",
-      "Kata depan \"di\" pada \"di lapangan\" ditulis terpisah dari kata yang mengikutinya.",
-      "Semua kata benda umum pada kalimat tersebut wajib ditulis dengan huruf kapital di awal kata.",
-      "Tanda koma setelah keterangan waktu di awal kalimat membantu memisahkan bagian kalimat."
-    ],
-    "correctAnswers": [
-      0,
-      1,
-      3
-    ],
-    "explanation": "Nama hari kapital, kata depan \"di\" dipisah, dan koma setelah keterangan awal tepat."
-  },
-  {
-    "id": "BIN-18",
-    "subject": "Bahasa Indonesia",
-    "type": "PG",
-    "topic": "Mengidentifikasi Sudut Pandang Pencerita",
-    "stimulus": "Aku melangkah pelan menyusuri lorong perpustakaan yang sepi. Di sudut ruangan, aroma kertas tua bercampur sinar matahari pagi membuatku betah berlama-lama.",
-    "table": null,
-    "prompt": "Sudut pandang yang digunakan dalam kutipan tersebut adalah...",
-    "options": [
-      "orang pertama pelaku utama (\"aku\")",
-      "orang kedua sapaan (\"kamu\")",
-      "orang ketiga serba tahu (\"mereka\")",
-      "campuran orang kedua dan ketiga"
-    ],
-    "correctAnswers": [
-      0
-    ],
-    "explanation": "Kata ganti \"aku\" menunjukkan sudut pandang orang pertama pelaku utama."
-  },
-  {
-    "id": "BIN-19",
-    "subject": "Bahasa Indonesia",
-    "type": "PGK_KATEGORI",
-    "topic": "Menafsirkan Isi Grafik / Rekap Kegiatan",
-    "stimulus": "Ekstrakurikuler di sekolah diikuti oleh sejumlah siswa: Pramuka (45 siswa), PMR (24 siswa), dan KIR (18 siswa).",
-    "table": {
-      "headers": [
-        "Ekstrakurikuler",
-        "Pramuka",
-        "PMR",
-        "KIR"
-      ],
-      "rows": [
-        [
-          "Jumlah Peserta",
-          "45",
-          "24",
-          "18"
-        ]
-      ]
-    },
-    "prompt": "Tentukan kesesuaian setiap pernyataan berikut dengan tabel data ekstrakurikuler!",
+    "prompt": "Tentukan kesesuaian setiap pernyataan berikut dengan ukuran kebun!",
     "categoryLabels": [
       "Sesuai",
       "Tidak Sesuai"
     ],
     "statements": [
-      "Pramuka memiliki jumlah peserta terbanyak dibandingkan PMR dan KIR.",
-      "Selisih peserta PMR dan KIR adalah 6 siswa.",
-      "Jumlah peserta KIR lebih banyak daripada peserta Pramuka."
+      "Keliling bagian terluar kebun adalah 80 m.",
+      "Luas seluruh kebun sebelum dikurangi jalur setapak adalah 384 m².",
+      "Panjang dan lebar area tanam di bagian tengah masing-masing 22 m dan 14 m."
     ],
     "correctCategories": [
       0,
       0,
       1
     ],
-    "explanation": "KIR (18) lebih sedikit dibanding Pramuka (45)."
+    "explanation": "Keliling = 2 × (24 + 16) = 80 m. Luas awal = 24 × 16 = 384 m². Ukuran tengah 20 m × 12 m (Tidak Sesuai)."
   },
   {
-    "id": "BIN-20",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-05",
+    "subject": "Matematika",
     "type": "PG",
-    "topic": "Menentukan Antonim / Lawan Kata",
-    "stimulus": "Siswa dianjurkan bersikap proaktif saat mengikuti pembelajaran agar pemahaman materi menjadi lebih mendalam.",
-    "table": null,
-    "prompt": "Lawan kata (antonim) yang paling tepat untuk kata proaktif dalam konteks tersebut adalah...",
+    "topic": "Statistika — Rata-Rata (Mean)",
+    "stimulus": "Data hasil kuis matematika dari 5 siswa di kelas IX A tercatat sebagai berikut.",
+    "table": {
+      "headers": [
+        "Siswa",
+        "Ayu",
+        "Bima",
+        "Citra",
+        "Deni",
+        "Eka"
+      ],
+      "rows": [
+        [
+          "Nilai",
+          "75",
+          "80",
+          "85",
+          "70",
+          "90"
+        ]
+      ]
+    },
+    "prompt": "Berapakah rata-rata nilai kuis kelima siswa tersebut?",
     "options": [
-      "kreatif",
-      "pasif",
-      "komunikatif",
-      "mandiri"
+      "78",
+      "80",
+      "82",
+      "85"
     ],
     "correctAnswers": [
       1
     ],
-    "explanation": "Antonim dari proaktif/aktif adalah pasif."
+    "explanation": "Rata-rata = (75 + 80 + 85 + 70 + 90) / 5 = 400 / 5 = 80."
   },
   {
-    "id": "BIN-21",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-06",
+    "subject": "Matematika",
     "type": "PG",
-    "topic": "Menyusun Kalimat Rumpang dalam Laporan",
-    "stimulus": "Setelah melakukan observasi di kebun sekolah, tim siswa mencatat kelembapan tanah, mengamati pertumbuhan bibit, dan ... hasilnya dalam bentuk laporan tertulis.",
+    "topic": "Perbandingan Senilai",
+    "stimulus": "Sebuah mesin fotokopi dapat menggandakan 180 lembar kertas dalam waktu 6 menit dengan kecepatan tetap.",
     "table": null,
-    "prompt": "Kata berimbuhan yang tepat untuk melengkapi bagian rumpang agar sejajar dengan predikat sebelumnya adalah...",
+    "prompt": "Berapa lembar kertas yang dapat digandakan mesin tersebut dalam waktu 15 menit?",
     "options": [
-      "menyajikan",
-      "sajikan",
-      "penyajian",
-      "tersaji"
+      "360 lembar",
+      "420 lembar",
+      "450 lembar",
+      "540 lembar"
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "Kecepatan = 180 / 6 = 30 lembar/menit. Dalam 15 menit = 30 × 15 = 450 lembar."
+  },
+  {
+    "id": "MAT-07",
+    "subject": "Matematika",
+    "type": "PGK_MCMA",
+    "topic": "Teorema Pythagoras & Segitiga Siku-Siku",
+    "stimulus": "Sebuah tangga bersandar pada dinding vertikal. Jarak kaki tangga ke dinding adalah 6 m dan tinggi ujung atas tangga pada dinding adalah 8 m.",
+    "table": null,
+    "prompt": "Pilihlah semua pernyataan yang benar mengenai segitiga siku-siku yang terbentuk!",
+    "options": [
+      "Panjang tangga adalah 10 m.",
+      "Sisi 6 m, 8 m, dan 10 m merupakan tripel Pythagoras.",
+      "Luas segitiga yang dibentuk dinding, lantai, dan tangga adalah 48 m².",
+      "Sisi miring segitiga adalah sisi terpanjang yang diwakili oleh panjang tangga."
+    ],
+    "correctAnswers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Panjang tangga = √(6² + 8²) = 10 m. Luas segitiga = ½ × 6 × 8 = 24 m²."
+  },
+  {
+    "id": "MAT-08",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "Bangun Ruang Sisi Datar — Volume Balok",
+    "stimulus": "Sebuah bak penampungan air berbentuk balok memiliki panjang 120 cm, lebar 80 cm, dan tinggi 90 cm. Bak tersebut sudah terisi air setengah bagian.",
+    "table": null,
+    "prompt": "Berapa liter air yang dibutuhkan agar bak terisi penuh?",
+    "options": [
+      "432 liter",
+      "576 liter",
+      "864 liter",
+      "960 liter"
     ],
     "correctAnswers": [
       0
     ],
-    "explanation": "Kesejajaran bentuk kata kerja aktif meN-: mencatat, mengamati, menyajikan."
+    "explanation": "Volume total = 864.000 cm³ = 864 liter. Kekurangannya = ½ × 864 = 432 liter."
   },
   {
-    "id": "BIN-22",
-    "subject": "Bahasa Indonesia",
-    "type": "PGK_MCMA",
-    "topic": "Menggali Informasi Teks Iklan Layanan Masyarakat",
-    "stimulus": "Iklan Layanan Masyarakat: \"Hemat Air, Selamatkan Masa Depan. Tutup keran setelah digunakan dan perbaiki kebocoran pipa sejak dini.\"",
+    "id": "MAT-09",
+    "subject": "Matematika",
+    "type": "PGK_KATEGORI",
+    "topic": "Pola Bilangan & Barisan",
+    "stimulus": "Perhatikan barisan bilangan genap berurutan mulai dari 2: 2, 4, 6, 8, 10, ...",
     "table": null,
-    "prompt": "Pilihlah semua ajakan atau pesan yang terdapat dalam iklan layanan masyarakat tersebut!",
+    "prompt": "Tentukan kebenaran setiap pernyataan berikut terkait barisan tersebut!",
+    "categoryLabels": [
+      "Benar",
+      "Salah"
+    ],
+    "statements": [
+      "Selisih dua suku berurutan pada barisan tersebut selalu tetap, yaitu 2.",
+      "Suku ke-10 dari barisan tersebut adalah 20.",
+      "Jumlah 4 suku pertama barisan tersebut adalah 24."
+    ],
+    "correctCategories": [
+      0,
+      0,
+      1
+    ],
+    "explanation": "Suku ke-10 = 20. Jumlah 4 suku pertama = 2 + 4 + 6 + 8 = 20 (bukan 24)."
+  },
+  {
+    "id": "MAT-10",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "Peluang Kejadian Tunggal",
+    "stimulus": "Dalam sebuah kotak terdapat 5 bola merah, 3 bola biru, dan 2 bola kuning. Satu bola diambil secara acak dari dalam kotak.",
+    "table": null,
+    "prompt": "Berapakah peluang terambilnya bola berwarna biru?",
     "options": [
-      "Menghemat penggunaan air demi masa depan.",
-      "Menutup keran air setelah selesai digunakan.",
-      "Memperbaiki kebocoran pipa sejak dini.",
-      "Membuka keran air terus-menerus sepanjang hari."
+      "1/10",
+      "3/10",
+      "1/2",
+      "3/5"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Total bola = 10, bola biru = 3 → peluang = 3/10."
+  },
+  {
+    "id": "MAT-11",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "Bentuk Aljabar & Penyederhanaan",
+    "stimulus": "Total biaya paket servis dinyatakan oleh bentuk aljabar 3(2x + 5) - 2(x - 4).",
+    "table": null,
+    "prompt": "Bentuk paling sederhana dari ekspresi aljabar tersebut adalah...",
+    "options": [
+      "4x + 7",
+      "4x + 23",
+      "8x + 7",
+      "8x + 23"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "3(2x + 5) - 2(x - 4) = 6x + 15 - 2x + 8 = 4x + 23."
+  },
+  {
+    "id": "MAT-12",
+    "subject": "Matematika",
+    "type": "PGK_MCMA",
+    "topic": "Pertidaksamaan Linear Satu Variabel",
+    "stimulus": "Seorang siswa menabung untuk membeli kamus seharga minimal Rp120.000. Tabungan awal Rp30.000 dan ia menabung Rp15.000 setiap minggu (m minggu).",
+    "table": null,
+    "prompt": "Pilihlah semua pernyataan yang tepat mengenai jumlah tabungan siswa tersebut!",
+    "options": [
+      "Model pertidaksamaannya adalah 30.000 + 15.000m ≥ 120.000.",
+      "Setelah 5 minggu, total tabungannya adalah Rp105.000 (belum cukup).",
+      "Setelah 6 minggu, total tabungannya mencapai Rp120.000 (sudah cukup).",
+      "Setelah 4 minggu, total tabungannya sudah melebihi Rp120.000."
     ],
     "correctAnswers": [
       0,
       1,
       2
     ],
-    "explanation": "Tiga pilihan pertama memuat pesan utama iklan layanan masyarakat."
+    "explanation": "m = 5 → Rp105.000; m = 6 → Rp120.000 (cukup)."
   },
   {
-    "id": "BIN-23",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-13",
+    "subject": "Matematika",
     "type": "PG",
-    "topic": "Menentukan Latar Waktu & Suasana",
-    "stimulus": "Langit senja memerah di ufuk barat sementara suara azan magrib mulai terdengar sayup-sayup. Suasana terasa teduh saat warga bersiap pulang menuju rumah masing-masing.",
+    "topic": "Garis & Sudut",
+    "stimulus": "Dua garis sejajar dipotong oleh sebuah garis transversal. Salah satu sudut lancip yang terbentuk berukuran 58°.",
     "table": null,
-    "prompt": "Latar waktu dan suasana yang tergambar pada kutipan tersebut adalah...",
+    "prompt": "Berapakah besar sudut tumpul yang berpelurus dengan sudut 58° tersebut?",
     "options": [
-      "tengah malam dan mencekam",
-      "menjelang malam (senja) dan teduh",
-      "tengah hari terik dan riuh",
-      "dini hari dan menegangkan"
+      "58°",
+      "112°",
+      "122°",
+      "132°"
     ],
     "correctAnswers": [
-      1
+      2
     ],
-    "explanation": "Penanda waktu senja/magrib dan suasana teduh."
+    "explanation": "180° - 58° = 122°."
   },
   {
-    "id": "BIN-24",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-14",
+    "subject": "Matematika",
     "type": "PGK_KATEGORI",
-    "topic": "Membedakan Ringkasan dan Ulasan",
-    "stimulus": "Buku \"Jejak Pahlawan Lokal\" menyajikan kisah perjuangan tokoh daerah secara runtut dan mudah dipahami. Bahasa yang digunakan komunikatif sehingga cocok dibaca siswa SMP.",
+    "topic": "Himpunan & Diagram Venn",
+    "stimulus": "Dari 30 siswa di kelas IX B, sebanyak 18 siswa gemar futsal, 15 siswa gemar bulu tangkis, dan 6 siswa gemar keduanya.",
     "table": null,
-    "prompt": "Tentukan ketepatan penilaian berikut berdasarkan kutipan ulasan buku!",
+    "prompt": "Tentukan kesesuaian setiap pernyataan berikut dengan data kegemaran siswa!",
     "categoryLabels": [
-      "Benar",
-      "Salah"
+      "Sesuai",
+      "Tidak Sesuai"
     ],
     "statements": [
-      "Kutipan tersebut menyoroti penyajian isi yang runtut dan bahasa yang komunikatif.",
-      "Pengulas menilai buku tersebut sesuai untuk dibaca oleh siswa SMP.",
-      "Kutipan tersebut menyatakan bahwa buku tidak memiliki manfaat bagi pembaca."
+      "Banyak siswa yang hanya gemar futsal saja adalah 12 orang.",
+      "Banyak siswa yang hanya gemar bulu tangkis saja adalah 9 orang.",
+      "Banyak siswa yang tidak gemar kedua olahraga tersebut adalah 5 orang."
     ],
     "correctCategories": [
       0,
       0,
       1
     ],
-    "explanation": "Ulasan menonjolkan keunggulan buku dan kesesuaiannya bagi siswa SMP."
+    "explanation": "Tidak gemar keduanya = 30 - (12 + 6 + 9) = 3 orang (Tidak Sesuai)."
   },
   {
-    "id": "BIN-25",
-    "subject": "Bahasa Indonesia",
+    "id": "MAT-15",
+    "subject": "Matematika",
     "type": "PG",
-    "topic": "Menyimpulkan Ide Pokok Dua Paragraf",
-    "stimulus": "Paragraf 1: Gerakan membaca 15 menit sebelum pelajaran dimulai melatih konsentrasi siswa.\nParagraf 2: Selain meningkatkan fokus, kebiasaan tersebut juga memperkaya kosakata dan pemahaman bacaan siswa.",
+    "topic": "Akar Pangkat & Bilangan Berpangkat",
+    "stimulus": "Luas sebuah persegi adalah 196 cm².",
     "table": null,
-    "prompt": "Benang merah (keterkaitan isi) kedua paragraf tersebut adalah...",
+    "prompt": "Berapakah panjang sisi persegi tersebut?",
     "options": [
-      "manfaat kebiasaan membaca sebelum pelajaran bagi siswa",
-      "cara menyusun jadwal pelajaran di sekolah",
-      "perbandingan harga buku bacaan di toko buku",
-      "aturan peminjaman buku di perpustakaan kota"
+      "12 cm",
+      "14 cm",
+      "16 cm",
+      "18 cm"
     ],
     "correctAnswers": [
-      0
+      1
     ],
-    "explanation": "Kedua paragraf menguraikan manfaat membaca 15 menit sebelum pelajaran."
+    "explanation": "s = √196 = 14 cm."
+  },
+  {
+    "id": "MAT-16",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "Perbandingan Berbalik Nilai",
+    "stimulus": "Sebuah proyek pengecatan gedung dapat diselesaikan oleh 12 pekerja dalam waktu 15 hari.",
+    "table": null,
+    "prompt": "Jika pekerjaan ingin diselesaikan dalam waktu 10 hari, berapa banyak pekerja yang dibutuhkan?",
+    "options": [
+      "15 pekerja",
+      "18 pekerja",
+      "20 pekerja",
+      "24 pekerja"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "12 × 15 = n × 10 → n = 18 pekerja."
+  },
+  {
+    "id": "MAT-17",
+    "subject": "Matematika",
+    "type": "PGK_MCMA",
+    "topic": "Relasi & Fungsi Linear",
+    "stimulus": "Suatu fungsi f ditentukan oleh rumus f(x) = 2x + 3 untuk x anggota bilangan bulat.",
+    "table": null,
+    "prompt": "Pilihlah semua nilai fungsi yang benar berdasarkan rumus f(x) = 2x + 3!",
+    "options": [
+      "f(1) = 5",
+      "f(4) = 11",
+      "f(0) = 0",
+      "f(-1) = 1"
+    ],
+    "correctAnswers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "f(1)=5, f(4)=11, f(0)=3, f(-1)=1."
+  },
+  {
+    "id": "MAT-18",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "Lingkaran — Keliling & Luas",
+    "stimulus": "Sebuah roda sepeda memiliki diameter 70 cm dan berputar sebanyak 100 kali.",
+    "table": null,
+    "prompt": "Jarak tempuh sepeda tersebut (gunakan π = 22/7) adalah...",
+    "options": [
+      "154 meter",
+      "220 meter",
+      "308 meter",
+      "440 meter"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "Keliling = (22/7) × 70 = 220 cm = 2,2 m. Jarak = 100 × 2,2 m = 220 m."
+  },
+  {
+    "id": "MAT-19",
+    "subject": "Matematika",
+    "type": "PGK_KATEGORI",
+    "topic": "Statistika — Median & Modus",
+    "stimulus": "Data tinggi badan (dalam cm) 7 siswa adalah: 152, 155, 150, 158, 155, 160, 154.",
+    "table": null,
+    "prompt": "Tentukan kebenaran setiap pernyataan berikut mengenai data tinggi badan tersebut!",
+    "categoryLabels": [
+      "Benar",
+      "Salah"
+    ],
+    "statements": [
+      "Setelah diurutkan dari terkecil ke terbesar, data ke-4 (median) adalah 155 cm.",
+      "Modus dari data tersebut adalah 155 cm karena muncul paling sering.",
+      "Jangkauan data (selisih nilai tertinggi dan terendah) adalah 12 cm."
+    ],
+    "correctCategories": [
+      0,
+      0,
+      1
+    ],
+    "explanation": "Urutan: 150, 152, 154, 155, 155, 158, 160. Jangkauan = 160 - 150 = 10 cm."
+  },
+  {
+    "id": "MAT-20",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "Luas Permukaan Bangun Ruang",
+    "stimulus": "Sebuah kubus memiliki panjang rusuk 8 cm. Seluruh permukaan luar kubus dicat.",
+    "table": null,
+    "prompt": "Berapakah luas seluruh permukaan kubus tersebut?",
+    "options": [
+      "64 cm²",
+      "256 cm²",
+      "384 cm²",
+      "512 cm²"
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "Luas permukaan = 6 × 8² = 384 cm²."
+  },
+  {
+    "id": "MAT-21",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "KPK & FPB dalam Konteks Nyata",
+    "stimulus": "Lampu hias A menyala setiap 6 detik dan lampu hias B menyala setiap 8 detik.",
+    "table": null,
+    "prompt": "Kedua lampu akan menyala bersamaan kembali setelah berapa detik?",
+    "options": [
+      "12 detik",
+      "14 detik",
+      "24 detik",
+      "48 detik"
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "KPK dari 6 dan 8 adalah 24 detik."
+  },
+  {
+    "id": "MAT-22",
+    "subject": "Matematika",
+    "type": "PGK_MCMA",
+    "topic": "Pecahan & Desimal",
+    "stimulus": "Sebuah tali sepanjang 3,5 meter dipotong 1¼ meter dan 0,75 meter.",
+    "table": null,
+    "prompt": "Pilihlah semua pernyataan yang benar mengenai panjang tali tersebut!",
+    "options": [
+      "Panjang 1¼ meter setara dengan 1,25 meter.",
+      "Jumlah panjang potongan pertama dan kedua adalah 2 meter.",
+      "Sisa panjang tali setelah dipotong keduanya adalah 1,5 meter.",
+      "Panjang potongan kedua lebih panjang daripada potongan pertama."
+    ],
+    "correctAnswers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "1,25 + 0,75 = 2,00 m; sisa tali = 3,5 - 2,0 = 1,5 m."
+  },
+  {
+    "id": "MAT-23",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "Skala & Denah",
+    "stimulus": "Jarak dua kota pada peta berskala 1 : 2.500.000 adalah 6 cm.",
+    "table": null,
+    "prompt": "Berapakah jarak sebenarnya kedua kota tersebut dalam kilometer?",
+    "options": [
+      "15 km",
+      "125 km",
+      "150 km",
+      "1.500 km"
+    ],
+    "correctAnswers": [
+      2
+    ],
+    "explanation": "6 × 2.500.000 cm = 15.000.000 cm = 150 km."
+  },
+  {
+    "id": "MAT-24",
+    "subject": "Matematika",
+    "type": "PGK_KATEGORI",
+    "topic": "Kesebangunan Bangun Datar",
+    "stimulus": "Persegi panjang ABCD (12 cm × 8 cm) sebangun dengan PQRS (18 cm × 12 cm).",
+    "table": null,
+    "prompt": "Tentukan kesesuaian setiap pernyataan berikut terkait kesebangunan kedua persegi panjang!",
+    "categoryLabels": [
+      "Sesuai",
+      "Tidak Sesuai"
+    ],
+    "statements": [
+      "Perbandingan sisi-sisi yang bersesuaian adalah 2 : 3.",
+      "Sudut-sudut yang bersesuaian pada kedua persegi panjang sama besar (90°).",
+      "Perbandingan luas PQRS terhadap luas ABCD adalah 2 : 1."
+    ],
+    "correctCategories": [
+      0,
+      0,
+      1
+    ],
+    "explanation": "Perbandingan luas = 216 : 96 = 9 : 4 (bukan 2 : 1)."
+  },
+  {
+    "id": "MAT-25",
+    "subject": "Matematika",
+    "type": "PG",
+    "topic": "Sistem Persamaan Linear Dua Variabel",
+    "stimulus": "Harga 2 pulpen dan 1 buku tulis adalah Rp14.000. Jika harga 1 buku tulis adalah Rp6.000, berapakah harga 1 pulpen?",
+    "table": null,
+    "prompt": "Harga satu pulpen adalah...",
+    "options": [
+      "Rp3.000",
+      "Rp4.000",
+      "Rp5.000",
+      "Rp6.000"
+    ],
+    "correctAnswers": [
+      1
+    ],
+    "explanation": "2p + 6.000 = 14.000 → p = Rp4.000."
   }
 ];
 
-    const STORAGE_KEY_BANK = 'tka_smpn8_pesawaran_bank_bin_v2';
-    const STORAGE_KEY_GSHEET_URL = 'tka_smpn8_pesawaran_gsheet_url_bin_v2';
-    const STORAGE_KEY_TEACHER_PIN = 'tka_smpn8_pesawaran_pin_bin_v2';
-    const STORAGE_KEY_LOCAL_RESULTS = 'tka_smpn8_pesawaran_results_bin_v2';
+    const STORAGE_KEY_BANK = 'tka_smpn8_pesawaran_bank_mat_v2';
+    const STORAGE_KEY_GSHEET_URL = 'tka_smpn8_pesawaran_gsheet_url_mat_v2';
+    const STORAGE_KEY_TEACHER_PIN = 'tka_smpn8_pesawaran_pin_mat_v2';
+    const STORAGE_KEY_LOCAL_RESULTS = 'tka_smpn8_pesawaran_results_mat_v2';
 
     let questionBank = [];
-    let currentTeacherSubject = 'Bahasa Indonesia';
-    let examSession = { studentName: '', studentClass: '', studentNumber: '', subject: 'Bahasa Indonesia', durationSeconds: 3600, remainingSeconds: 3600, timerInterval: null, questions: [], currentIndex: 0, answers: {}, doubts: {} };
+    let currentTeacherSubject = 'Matematika';
+    let examSession = { studentName: '', studentClass: '', studentNumber: '', subject: 'Matematika', durationSeconds: 3600, remainingSeconds: 3600, timerInterval: null, questions: [], currentIndex: 0, answers: {}, doubts: {} };
     let lastResultSummary = null;
 
     function getGoogleScriptUrl() {
@@ -1370,8 +1358,8 @@
       const a = document.createElement('a');
       a.href = blobUrl;
       a.download = studentOnly
-        ? 'CBT_TKA_Bahasa_Indonesia_SMPN8_Pesawaran_KHUSUS_SISWA.html'
-        : 'CBT_TKA_Bahasa_Indonesia_SMPN8_Pesawaran_MASTER_GURU.html';
+        ? 'CBT_TKA_Matematika_SMPN8_Pesawaran_KHUSUS_SISWA.html'
+        : 'CBT_TKA_Matematika_SMPN8_Pesawaran_MASTER_GURU.html';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1926,7 +1914,7 @@
       const stimulus = document.getElementById('edit-stimulus').value.trim();
       const prompt = document.getElementById('edit-prompt').value.trim();
       const explanation = document.getElementById('edit-explanation').value.trim();
-      const prefix = 'BIN';
+      const prefix = 'MAT';
       const newId = existingId || `${prefix}-${Date.now().toString().slice(-5)}`;
       const existingItem = existingId ? questionBank.find((item) => item.id === existingId) : null;
       let newQuestion = { id: newId, subject, type, topic, stimulus, table: existingItem ? existingItem.table || null : null, prompt, explanation };
@@ -1984,7 +1972,7 @@
     function confirmResetQuestionBank() {
       openConfirmModal({
         title: 'Reset Bank Soal?',
-        message: 'Kembalikan seluruh soal ke 25 soal Bahasa Indonesia bawaan?',
+        message: 'Kembalikan seluruh soal ke 25 soal Matematika bawaan?',
         okText: 'Ya, Reset',
         onConfirm: () => {
           questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTION_BANK));
@@ -2015,7 +2003,7 @@
         const studentName = document.getElementById('student-name').value.trim();
         const studentClass = document.getElementById('student-class').value;
         const studentNumber = document.getElementById('student-number').value.trim();
-        const subject = document.getElementById('locked-subject') ? document.getElementById('locked-subject').value : 'Bahasa Indonesia';
+        const subject = document.getElementById('locked-subject') ? document.getElementById('locked-subject').value : 'Matematika';
         const durationMinutes = document.getElementById('exam-duration').value;
         if (!studentName || !studentClass || !studentNumber) { showToast('Mohon lengkapi nama, kelas, dan nomor absen.', 'error'); return; }
         startExamSession({ studentName, studentClass, studentNumber, subject, durationMinutes });
